@@ -1660,7 +1660,7 @@ function executeCard(c, domId, fromKeep){
     bt.over=true;
     const bg=abs.includes('fortune')?Math.round(bt.st.gold*0.3):0;
     const eqGain = bt.st.eqTix !== undefined ? bt.st.eqTix : 1;
-    res.gold+=bt.st.gold+bg; res.ess+=bt.st.ess; res.ticket+=bt.st.tix; res.eqTicket+=eqGain; heroState.xp+=Math.round(55*(DIFF_META[curDiff]?.rew||1));
+    res.gold+=bt.st.gold+bg; res.ess+=bt.st.ess; res.ticket+=bt.st.tix; res.eqTicket+=eqGain; heroState.xp+=55+btStage*8;
     if(btStage >= stageIdx) stageIdx = btStage + 1;
     lightningEffect('SSR'); playBgm('victory'); comicPop('🎉 만세!!',50,30);
     addLog(`🏆 이겼다! 🪙+${bt.st.gold+bg} 💎+${bt.st.ess} 🎫+${bt.st.tix}`);
