@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>유성이의 별빛 카드</title>
+<style>
+  :root{
+    --bg:#fff8ec;
+    --bg2:#f6e8ce;
+    --paper:#fffdf9;
+    --ink:#2f2419;
+    --muted:#78634f;
+    --line:#e5d3b4;
+    --gold:#e09a14;
+    --gold2:#ffe066;
+    --green:#2f9473;
+    --green2:#1f6f55;
+    --red:#e04f4f;
+    --n:#8c99a6;
+    --r:#2d82d6;
+    --sr:#8b4ef6;
+    --ssr:#f09400;
+    --ur:#e93d7d;
+    --shadow:0 7px 20px rgba(72,50,24,.12);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;background:radial-gradient(circle at top,#fffcf4 0%,var(--bg) 52%,var(--bg2) 100%);color:var(--ink);font-family:Jua,Pretendard,-apple-system,sans-serif;min-height:100vh;overflow-x:hidden;}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom));}
+  .sans{font-family:Pretendard,-apple-system,sans-serif;}
+  .app{max-width:780px;margin:0 auto;padding:0 12px;}
+
+  /* Sticky Top Bar */
+  .hud{position:sticky;top:0;z-index:30;background:rgba(255,253,249,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--line);padding:8px 12px;margin:0 -12px 10px;}
+  .hud-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;}
+  .brand{display:flex;align-items:center;gap:6px;font-size:18px;color:var(--ink);}
+  .res-strip{display:flex;gap:5px;align-items:center;flex-wrap:wrap;}
+  .res{background:#f5e9d2;border:1.5px solid var(--line);border-radius:99px;padding:3px 9px;font-size:13px;display:flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums;}
+  .bgm-btn{border:1.5px solid var(--line);background:#fff5e0;border-radius:99px;min-width:36px;height:32px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+
+  /* Bottom Nav */
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,253,249,.97);border-top:2px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));}
+  .nav-inner{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:100%;max-width:780px;}
+  .tab-btn{min-height:54px;border:0;background:transparent;border-radius:14px;color:var(--muted);font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font-family:inherit;}
+  .tab-btn .ic{font-size:21px;line-height:1;}
+  .tab-btn.active{background:#f4e3c1;color:var(--ink);box-shadow:inset 0 -3px 0 #d5ab66;}
+
+  .panel{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px;}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+  .btn{min-height:48px;border:0;border-radius:14px;padding:0 16px;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .08s;font-family:inherit;}
+  .btn:active{transform:scale(.94);}
+  .btn:disabled{opacity:.42;cursor:not-allowed;}
+  .btn-primary{background:linear-gradient(180deg,#44b08b 0%,var(--green2) 100%);color:#fff;box-shadow:0 4px 0 #164e3b;}
+  .btn-gold{background:linear-gradient(180deg,#ffe066 0%,#e0960e 100%);color:#3b2200;box-shadow:0 4px 0 #9f6704;}
+  .btn-soft{background:#f5ead4;color:var(--ink);border:2px solid var(--line);}
+  .btn-sm{min-height:38px;padding:0 12px;font-size:13px;border-radius:11px;}
+
+  /* Hero Showcase */
+  .hero-stage{display:flex;gap:12px;align-items:center;position:relative;}
+  .hero-pic{width:118px;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 6px 16px rgba(210,145,20,.25);cursor:pointer;flex-shrink:0;position:relative;}
+  .hero-pic img{width:100%;height:100%;object-fit:cover;display:block;}
+  .hero-pic:active{transform:scale(.95) rotate(-2deg);}
+  .speech{background:#fff6d6;border:2px solid #e6c66b;border-radius:14px;padding:8px 11px;font-size:14px;line-height:1.35;margin-top:8px;position:relative;}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px;}
+  .stat-box{background:#fbf2e2;border:1.5px solid var(--line);border-radius:12px;padding:7px 6px;text-align:center;}
+  .stat-box .k{font-size:11px;color:var(--muted);}
+  .stat-box .v{font-size:18px;font-variant-numeric:tabular-nums;}
+
+  .bar{height:13px;background:#e9dac0;border-radius:99px;overflow:hidden;margin-top:5px;border:1px solid #d9c5a0;}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,#48bb94,#1f7a5c);transition:width .25s;}
+  .bar.hp > i{background:linear-gradient(90deg,#ff7676,#d13838);}
+  .bar.ehp > i{background:linear-gradient(90deg,#a676ea,#6233a6);}
+
+  /* Card Grid */
+  .card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+  @media(min-width:560px){.card-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+  @media(min-width:720px){.card-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+  .card{position:relative;background:#fffdf9;border:3px solid var(--line);border-radius:15px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .12s,box-shadow .2s;}
+  .card:active{transform:scale(.95);}
+  .card.r-N{border-color:#a8b3be;}
+  .card.r-R{border-color:#3a8ee0;box-shadow:0 4px 12px rgba(45,130,214,.22);}
+  .card.r-SR{border-color:#9355f6;box-shadow:0 5px 15px rgba(139,78,246,.3);}
+  .card.r-SSR{border-color:#f09b0a;box-shadow:0 6px 20px rgba(240,148,0,.4);}
+  .card.r-UR{border-color:#ec4382;box-shadow:0 7px 24px rgba(233,61,125,.48);background:linear-gradient(155deg,#fff0f6 0%,#fffdf4 52%,#edf6ff 100%);}
+  /* Live breathing & holographic shimmer on cards */
+  .card-art img{width:100%;height:100%;object-fit:cover;display:block;animation:artBreathe 4.2s ease-in-out infinite;}
+  .card.r-SR .card-art::after,.card.r-SSR .card-art::after,.card.r-UR .card-art::after{
+    content:"";position:absolute;inset:-40% -80%;pointer-events:none;z-index:1;
+    background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.55) 50%,transparent 62%);
+    animation:holoSweep 3.2s ease-in-out infinite;
+  }
+  .card.r-UR .card-art::after{background:linear-gradient(115deg,transparent 34%,rgba(255,220,100,.45) 45%,rgba(255,255,255,.75) 50%,rgba(120,235,255,.45) 56%,transparent 66%);animation-duration:2.2s;}
+  .card.r-SSR .card-art::after{animation-duration:2.6s;}
+  @keyframes artBreathe{0%,100%{transform:scale(1);}50%{transform:scale(1.035);}}
+  @keyframes holoSweep{0%{transform:translateX(-70%);}60%,100%{transform:translateX(70%);}}
+  .sparkle-dot{position:absolute;font-size:12px;pointer-events:none;z-index:2;animation:twinkle 1.9s ease-in-out infinite;}
+  @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6) rotate(0deg);}50%{opacity:1;transform:scale(1.25) rotate(25deg);}}
+  .card.lunge{animation:cardLunge .38s ease;z-index:15;}
+  @keyframes cardLunge{0%{transform:scale(1) translateY(0);}40%{transform:scale(1.18) translateY(-28px) rotate(-3deg);filter:brightness(1.3);}100%{transform:scale(1) translateY(0);}}
+  .enemy-recoil{animation:enemyRecoil .35s ease;}
+  @keyframes enemyRecoil{0%,100%{transform:translateX(0) scale(1);}30%{transform:translateX(14px) scale(.9) rotate(6deg);filter:brightness(1.5);}60%{transform:translateX(-8px) scale(1.05) rotate(-4deg);}}
+  .hero-mini{width:46px;height:46px;border-radius:12px;overflow:hidden;border:2px solid var(--gold);flex-shrink:0;}
+  .hero-mini img{width:100%;height:100%;object-fit:cover;display:block;}
+  /* 8-Slot Equipment Board */
+  .eq-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px;}
+  .eq-slot{border:2.5px dashed #d6c09a;border-radius:13px;background:#fbf4e6;padding:7px 4px;text-align:center;cursor:pointer;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;}
+  .eq-slot.filled{border-style:solid;}
+  .eq-slot.r-N{border-color:#9aa6b2;background:#f4f7fa;}
+  .eq-slot.r-R{border-color:#3a8ee0;background:#eef6ff;}
+  .eq-slot.r-SR{border-color:#9355f6;background:#f6f0ff;}
+  .eq-slot.r-SSR{border-color:#f09b0a;background:#fff8e6;box-shadow:0 3px 10px rgba(240,148,0,.25);}
+  .eq-slot.r-UR{border-color:#ec4382;background:linear-gradient(150deg,#fff0f6,#fffbe6,#edf7ff);box-shadow:0 4px 14px rgba(233,61,125,.32);}
+  .eq-slot .eic{font-size:26px;line-height:1;}
+  .eq-slot .elbl{font-size:10px;color:var(--muted);}
+  .eq-slot .ename{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+  .eq-two{position:absolute;top:2px;right:3px;background:#e04f4f;color:#fff;font-size:8.5px;padding:1px 4px;border-radius:99px;}
+  .eq-list-item{display:flex;align-items:center;gap:10px;padding:9px;border:2px solid var(--line);border-radius:13px;margin-bottom:7px;background:#fffdf9;cursor:pointer;}
+  .eq-list-item.on{border-color:var(--green);background:#eef9f4;}
+  .gacha-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;}
+  /* Boss Special Banner + Keep Card (우대권) Slot */
+  .boss-alert{background:linear-gradient(90deg,#ffe066,#ffb703);color:#3b2000;border:2.5px solid #fff;border-radius:14px;padding:7px 10px;margin-top:8px;font-size:13.5px;text-align:center;box-shadow:0 4px 12px rgba(240,148,0,.3);animation:alertPulse .9s infinite alternate;}
+  @keyframes alertPulse{from{transform:scale(.99);}to{transform:scale(1.02);}}
+  .keep-bar{display:flex;align-items:center;gap:8px;background:#fff4d6;border:2px dashed #d6a43e;border-radius:13px;padding:6px 10px;margin-top:8px;cursor:pointer;}
+  .keep-bar.has{border-style:solid;background:linear-gradient(90deg,#fff7dc,#ffe8a3);}
+  .keep-chip{position:absolute;bottom:5px;right:5px;z-index:6;background:#356384;color:#fff;border:1.5px solid #fff;border-radius:99px;font-size:9.5px;padding:2px 6px;cursor:pointer;font-family:inherit;}
+  .card.in-deck::after{content:"출전";position:absolute;top:6px;right:6px;background:var(--green);color:#fff;font-size:10.5px;padding:2px 7px;border-radius:99px;z-index:2;}
+  .card-art{position:relative;aspect-ratio:3/3.6;overflow:hidden;background:#efe4ce;}
+  .card-art img{width:100%;height:100%;object-fit:cover;display:block;}
+  .r-badge{position:absolute;top:6px;left:6px;padding:2px 7px;border-radius:99px;font-size:11px;color:#fff;z-index:2;}
+  .rb-N{background:var(--n);}.rb-R{background:var(--r);}.rb-SR{background:var(--sr);}.rb-SSR{background:var(--ssr);}.rb-UR{background:linear-gradient(90deg,#e93d7d,#f5a200);}
+  .card-stars{position:absolute;bottom:4px;left:6px;font-size:12px;color:#ffe059;text-shadow:0 1px 3px rgba(0,0,0,.75);z-index:2;}
+
+  /* INSTANT EVOLVE OVERLAY BADGE */
+  .ev-badge{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(255,215,64,.28);backdrop-filter:blur(1px);cursor:pointer;animation:pulseGlow 1s infinite alternate;}
+  .ev-pill{background:linear-gradient(180deg,#fff066 0%,#f09400 100%);color:#3b2000;border:2.5px solid #fff;border-radius:99px;padding:6px 12px;font-size:13.5px;box-shadow:0 4px 14px rgba(0,0,0,.28);transform:rotate(-4deg);}
+  @keyframes pulseGlow{from{box-shadow:inset 0 0 0 2px #ffe066;}to{box-shadow:inset 0 0 22px 4px #ffb700;}}
+
+  .card-body{padding:6px 8px 8px;display:flex;flex-direction:column;gap:2px;}
+  .card-title{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .card-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;}
+  .ab-chip{display:inline-block;background:#f4e9d3;border:1px solid #e1cfa9;border-radius:6px;padding:1px 5px;font-size:10.5px;color:#5a432b;margin:1px 2px 0 0;}
+  .filter-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px;}
+  .pill{min-height:36px;border:2px solid var(--line);background:#fff9ec;border-radius:99px;padding:0 12px;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap;font-family:inherit;}
+  .pill.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+  /* Gacha Banner */
+  .gacha-banner{background:linear-gradient(135deg,#356384 0%,#5f80a3 48%,#f0ab44 100%);color:#fff;border-radius:22px;padding:18px 14px;text-align:center;position:relative;overflow:hidden;border:3px solid #f7d98b;}
+  .gacha-banner h2{margin:0 0 4px;font-size:24px;}
+  .pity-row{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap;font-size:12.5px;}
+  .pity-chip{background:rgba(255,255,255,.22);padding:4px 10px;border-radius:99px;}
+
+  /* Fullscreen Effects Layer (Lightning + Flash + Particles + Comic Pop) */
+  #fxCanvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:260;}
+  #flashLayer{position:fixed;inset:0;pointer-events:none;z-index:250;opacity:0;transition:opacity .12s;}
+  #lightningSvg{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:255;display:none;}
+  .comic-pop{position:fixed;z-index:270;pointer-events:none;font-size:30px;color:#fff;text-shadow:-2px -2px 0 #2f2419,2px -2px 0 #2f2419,-2px 2px 0 #2f2419,2px 2px 0 #2f2419,0 5px 0 #e0960e;animation:comicPop .85s ease forwards;white-space:nowrap;}
+  @keyframes comicPop{0%{transform:translate(-50%,-50%) scale(.4) rotate(-8deg);opacity:0;}25%{transform:translate(-50%,-65%) scale(1.22) rotate(5deg);opacity:1;}100%{transform:translate(-50%,-135%) scale(1) rotate(-3deg);opacity:0;}}
+
+  @keyframes shakeHard{0%,100%{transform:translate(0,0);}15%{transform:translate(-11px,5px) rotate(-1deg);}30%{transform:translate(11px,-5px) rotate(1deg);}45%{transform:translate(-9px,-4px);}60%{transform:translate(9px,4px);}75%{transform:translate(-5px,2px);}}
+  .shake-hard{animation:shakeHard .48s ease;}
+
+  /* Summon Overlay */
+  .overlay{position:fixed;inset:0;z-index:100;background:rgba(24,18,12,.88);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:14px;}
+  .overlay.show{display:flex;}
+  .summon-box{width:100%;max-width:680px;max-height:92vh;overflow-y:auto;background:linear-gradient(180deg,#fffaf0 0%,#f5e7cb 100%);border:3px solid var(--gold2);border-radius:22px;padding:14px;text-align:center;}
+  .beam{width:100%;height:112px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:10px;color:#fff;font-size:21px;padding:0 10px;}
+  .beam.r-N{background:radial-gradient(circle,#cfd8dc,#607d8b);}
+  .beam.r-R{background:radial-gradient(circle,#90caf9,#1963b8);}
+  .beam.r-SR{background:radial-gradient(circle,#d8a8f8,#6830cc);animation:glowSR .7s infinite alternate;}
+  .beam.r-SSR{background:radial-gradient(circle,#fff07c,#e07b00);animation:glowGold .55s infinite alternate;}
+  .beam.r-UR{background:radial-gradient(circle,#ffd6e8,#e93d7d 50%,#7d4ef6);animation:glowUR .45s infinite alternate;}
+  @keyframes glowSR{from{box-shadow:0 0 10px #9355f6;}to{box-shadow:0 0 32px #c084fc;}}
+  @keyframes glowGold{from{box-shadow:0 0 14px #ffe066;}to{box-shadow:0 0 44px #ffae00;}}
+  @keyframes glowUR{from{box-shadow:0 0 18px #ff5c99;}to{box-shadow:0 0 50px #ffe066;}}
+
+  /* Suspense Sealed Pack Stage */
+  .pack-stage{min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px 10px;border-radius:18px;position:relative;overflow:hidden;transition:background .5s ease;}
+  .pack-stage.mood-N{background:radial-gradient(circle,#4a5d6d 0%,#26313b 100%);color:#e9eef2;}
+  .pack-stage.mood-R{background:radial-gradient(circle,#2f6fb0 0%,#153358 100%);color:#e6f3ff;}
+  .pack-stage.mood-SR{background:radial-gradient(circle,#6b35c9 0%,#28104f 100%);color:#f3e8ff;animation:moodPulseSR 1.1s infinite alternate;}
+  .pack-stage.mood-SSR{background:radial-gradient(circle,#e09400 0%,#4f2700 100%);color:#fff6c2;animation:moodPulseSSR .8s infinite alternate;}
+  .pack-stage.mood-UR{background:radial-gradient(circle,#e93d7d 0%,#491c96 55%,#120826 100%);color:#ffffff;animation:moodPulseUR .55s infinite alternate;}
+  @keyframes moodPulseSR{from{box-shadow:inset 0 0 20px rgba(192,132,252,.3);}to{box-shadow:inset 0 0 70px rgba(192,132,252,.8);}}
+  @keyframes moodPulseSSR{from{box-shadow:inset 0 0 30px rgba(255,224,102,.4);}to{box-shadow:inset 0 0 90px rgba(255,190,0,.95);}}
+  @keyframes moodPulseUR{from{box-shadow:inset 0 0 35px rgba(255,92,153,.55);}to{box-shadow:inset 0 0 110px rgba(255,230,100,1);}}
+  .sealed-book{width:136px;height:172px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:56px;cursor:pointer;position:relative;border:4px solid #f7d98b;background:linear-gradient(145deg,#fff4cc,#e0a020);box-shadow:0 12px 34px rgba(0,0,0,.45);animation:bookFloat 1.4s ease-in-out infinite;}
+  .sealed-book.wobble{animation:bookWobble .38s ease-in-out infinite;}
+  .sealed-book.storm{border-color:#fff;background:linear-gradient(145deg,#ffe5f0,#ffae00,#8b4ef6);animation:bookWobble .22s ease-in-out infinite;}
+  @keyframes bookFloat{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-10px) rotate(2deg);}}
+  @keyframes bookWobble{0%,100%{transform:scale(1.02) rotate(-5deg);}25%{transform:scale(1.08) rotate(5deg);}50%{transform:scale(1.03) rotate(-6deg);}75%{transform:scale(1.1) rotate(6deg);}}
+  .tap-hint{font-size:18px;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.65);padding:8px 20px;border-radius:99px;animation:hintBounce .85s infinite alternate;cursor:pointer;}
+  @keyframes hintBounce{from{transform:scale(.96);}to{transform:scale(1.06);}}
+  .suspense-txt{font-size:20px;text-shadow:0 2px 10px rgba(0,0,0,.45);}
+  .reveal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;}
+  @media(min-width:520px){.reveal-grid{grid-template-columns:repeat(5,minmax(0,1fr));}}
+  .rev-card{border-radius:13px;overflow:hidden;border:2.5px solid var(--line);background:#fff;cursor:pointer;min-height:118px;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+  .rev-card.back{background:linear-gradient(135deg,#355066,#624a84);color:#ffe29b;font-size:17px;}
+  .rev-card.back.high{background:linear-gradient(135deg,#c97400,#ffda57);color:#422300;}
+  .rev-card.open{display:block;animation:pop .26s ease;}
+  @keyframes pop{from{transform:scale(.75);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+  /* Battle Arena */
+  .arena{background:linear-gradient(180deg,#daf0e3 0%,#f7edd5 100%);border:2px solid var(--line);border-radius:20px;padding:12px;margin-bottom:10px;position:relative;}
+  .enemy-box{display:flex;align-items:center;gap:12px;background:rgba(255,253,249,.9);border:2px solid var(--line);border-radius:16px;padding:10px;}
+  .enemy-ic{width:68px;height:68px;border-radius:16px;background:#f4e6cb;display:flex;align-items:center;justify-content:center;font-size:38px;flex-shrink:0;}
+  .hand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px;}
+  .battle-log{background:#f8f0df;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.5;max-height:115px;overflow-y:auto;}
+  .toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:220;background:#2f2419;color:#fff7e0;padding:10px 16px;border-radius:99px;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.28);display:none;max-width:92vw;text-align:center;}
+  .toast.show{display:block;animation:pop .2s ease;}
+  .modal-card{width:100%;max-width:420px;max-height:88vh;overflow-y:auto;background:var(--paper);border:3px solid var(--line);border-radius:20px;padding:14px;}
+  .muted{color:var(--muted);font-size:12.5px;}
+  .hidden{display:none!important;}
+</style>
+</head>
+<body>
+<canvas id="fxCanvas"></canvas>
+<div id="flashLayer"></div>
+<svg id="lightningSvg" viewBox="0 0 100 100" preserveAspectRatio="none">
+  <polyline id="bolt1" points="52,0 42,26 56,30 38,62 51,65 34,100" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+  <polyline id="bolt2" points="78,0 68,22 80,27 61,58 72,62 55,100" fill="none" stroke="#ffe066" stroke-width="1.8" stroke-linejoin="round" style="display:none"/>
+  <polyline id="bolt3" points="22,0 32,25 18,30 36,64 25,68 42,100" fill="none" stroke="#ff70a6" stroke-width="1.8" stroke-linejoin="round" style="display:none"/>
+</svg>
+
+<div class="app" id="appRoot">
+  <header class="hud">
+    <div class="hud-row">
+      <div class="brand">⭐ 유성이의 별빛 카드</div>
+      <div class="res-strip">
+        <span class="res">🪙<b id="rGold">0</b></span>
+        <span class="res">🎫<b id="rTicket">0</b></span>
+        <span class="res">⚔️<b id="rEqTicket">0</b></span>
+        <span class="res">💎<b id="rEss">0</b></span>
+        <button class="bgm-btn" id="btnBgm" title="음악 켜기/끄기">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TAB 1: YUSEONG -->
+  <section id="tab-hero">
+    <div class="panel">
+      <div class="hero-stage">
+        <div class="hero-pic" id="heroPic"><img id="heroMainImg" src="art_yuseong_knight.jpg" alt="유성"></div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:22px;display:flex;align-items:center;gap:6px;">유성 <svg viewBox="0 0 64 64" width="24" height="24" style="display:inline-block"><path d="M16 12 L8 22 L15 29 L19 25 L19 52 L45 52 L45 25 L49 29 L56 22 L48 12 L37 12 L32 22 L27 12 Z" fill="#1e1e24" stroke="#d4af37" stroke-width="2.2" stroke-linejoin="round"/><path d="M27 12 L32 26 L37 12" fill="none" stroke="#d4af37" stroke-width="2.4"/><rect x="19" y="37" width="26" height="5" fill="#111116" stroke="#d4af37" stroke-width="1.2"/><path d="M32 39 L26 49 M32 39 L38 49" stroke="#d4af37" stroke-width="2.6" stroke-linecap="round"/><text x="32" y="31" text-anchor="middle" font-size="8.4" font-weight="900" fill="#ffd84d" font-family="Pretendard,sans-serif">유단자</text></svg></div>
+          <div class="muted" id="heroLvTxt" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;">흰띠 · 합기도 용사</div>
+          <div class="bar"><i id="heroXpBar" style="width:0%"></i></div>
+          <div class="muted" id="heroXpTxt" style="margin-top:2px;">XP 0/300</div>
+          <button class="btn btn-gold btn-sm" id="btnHeroLv" style="margin-top:8px;width:100%;">⬆️ 레벨업!</button>
+        </div>
+      </div>
+      <div class="speech" id="heroSpeech">“합기도 발차기 준비 완료! 카드 뽑으러 가자!”</div>
+      <div class="stat-grid" id="heroStats"></div>
+    </div>
+
+    <div class="panel">
+      <div class="row">
+        <div style="font-size:16px;">🛡️ 유성이 장비 (8칸)</div>
+        <div style="display:flex;gap:5px;">
+          <button class="btn btn-primary btn-sm" id="btnAutoEq">✨ 자동 장착</button>
+          <button class="btn btn-soft btn-sm" id="btnMeltEq">♻️ 정리</button>
+        </div>
+      </div>
+      <div class="eq-grid" id="eqGrid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="row">
+        <div style="font-size:16px;">내 유성 카드 옷장 (6종)</div>
+        <span class="muted">사진 누르면 대표 옷 변경!</span>
+      </div>
+      <div class="card-grid" id="ysCloset" style="margin-top:8px;"></div>
+    </div>
+
+    <div class="panel" style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-soft btn-sm" id="btnGift">📅 오늘의 출석 선물 (하루 1회)</button>
+      <button class="btn btn-soft btn-sm" id="btnReset">🔄 처음부터</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: GACHA -->
+  <section id="tab-gacha" class="hidden">
+    <div class="gacha-switch">
+      <button class="btn btn-gold" id="modeCardBtn" onclick="setGachaMode('card')">🃏 카드 뽑기</button>
+      <button class="btn btn-soft" id="modeEquipBtn" onclick="setGachaMode('equip')">⚔️ 장비 뽑기</button>
+    </div>
+    <div class="gacha-banner" id="gachaBannerBox">
+      <h2 id="gachaTitle">🎁 마법 카드 뽑기!</h2>
+      <div id="gachaSub" style="font-size:14px;margin-bottom:12px;">번개 치면 대박 카드!! ⚡</div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-soft" id="btnPull1">🎫 1개 뽑기</button>
+        <button class="btn btn-gold" id="btnPull10">⚡ 10개 와르르 뽑기!</button>
+      </div>
+      <div style="margin-top:9px;">
+        <button class="btn btn-soft btn-sm" id="btnBuyTicket">🪙 150G → 티켓 1장</button>
+      </div>
+      <div class="pity-row">
+        <span class="pity-chip" id="pitySR">SR+ 0/20</span>
+        <span class="pity-chip" id="pitySSR">SSR+ 0/50</span>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:12px;">
+      <div style="font-size:15px;margin-bottom:6px;">📜 방금 뽑은 기록</div>
+      <div id="gachaLog" class="muted">아직 없음! 어서 뽑아 봐!</div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CARDS -->
+  <section id="tab-cards" class="hidden">
+    <div class="panel">
+      <div class="row" style="margin-bottom:6px;">
+        <div style="font-size:17px;">내 카드 (<span id="cardCount">0</span>/25)</div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-gold btn-sm" id="btnEvolveAll">⚡ 모두 진화</button>
+          <button class="btn btn-soft btn-sm" id="btnRecycle">♻️ 남는 조각</button>
+        </div>
+      </div>
+      <div class="filter-row" id="cardFilters"></div>
+      <div class="card-grid" id="cardGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: DECK -->
+  <section id="tab-deck" class="hidden">
+    <div class="panel">
+      <div class="row">
+        <div>
+          <div style="font-size:17px;">출전 덱 (<span id="deckCount">0</span>/8)</div>
+          <div class="muted" id="deckPowerTxt">힘: 0</div>
+        </div>
+        <button class="btn btn-primary btn-sm" id="btnAutoDeck">✨ 최강 자동 덱</button>
+      </div>
+      <div class="card-grid" id="deckGrid" style="margin-top:10px;"></div>
+    </div>
+    <div class="panel">
+      <div style="font-size:15px;margin-bottom:8px;">쉬고 있는 카드</div>
+      <div class="card-grid" id="deckPoolGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: BATTLE -->
+  <section id="tab-battle" class="hidden">
+    <div class="arena" id="arenaBox">
+      <div class="row" style="margin-bottom:6px;">
+        <div id="stageTitle" style="font-size:18px;">1장 · 방귀 버섯</div>
+        <button class="btn btn-soft btn-sm" id="btnStartStage">🔄 새 싸움</button>
+      </div>
+      <div id="stagePickRow" style="display:flex;gap:5px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px;-webkit-overflow-scrolling:touch;"></div>
+      <div id="diffRow" style="display:flex;gap:6px;margin-bottom:8px;">
+        <button class="pill" data-diff="easy" onclick="setDiff('easy')">😊 쉬움 (보상×0.8)</button>
+        <button class="pill active" data-diff="normal" onclick="setDiff('normal')">⚔️ 보통 (보상×1.0)</button>
+        <button class="pill" data-diff="hard" onclick="setDiff('hard')">🔥 어려움 (보상×1.6)</button>
+      </div>
+      <div class="enemy-box" id="enemyBox">
+        <div class="enemy-ic" id="enemyIc">🍄</div>
+        <div style="flex:1;min-width:0;">
+          <div class="row"><span id="enemyName" style="font-size:16px;">방귀 버섯</span><span class="muted" id="enemyHpTxt">100/100</span></div>
+          <div class="bar ehp"><i id="enemyHpBar" style="width:100%"></i></div>
+          <div style="margin-top:4px;display:flex;gap:5px;flex-wrap:wrap;align-items:center;" id="enemyMatchChips"></div>
+          <div class="muted" style="margin-top:2px;" id="enemyIntent">다음: 약 14</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;display:flex;align-items:center;gap:8px;">
+        <div class="hero-mini"><img id="battleHeroImg" src="art_yuseong_knight.jpg" alt="유성"></div>
+        <div style="flex:1;min-width:0;">
+          <div class="row" style="font-size:14px;">
+            <span id="playerBattleName">유성 🛡️0</span>
+            <span id="playerHpTxt">125/125</span>
+          </div>
+          <div class="bar hp"><i id="playerHpBar" style="width:100%"></i></div>
+        </div>
+      </div>
+      <div id="bossAlert" class="boss-alert hidden"></div>
+      <div id="actionGuide" style="margin:7px 0;padding:7px 10px;border-radius:12px;background:#fff9e6;border:2px solid #e5c365;font-size:12.5px;font-weight:800;line-height:1.35;color:#3d2b12;"></div>
+      <div id="keepSlot" class="keep-bar" onclick="playKeepCard()">
+        <span style="font-size:20px;">🎫</span>
+        <div style="flex:1;min-width:0;font-size:12.5px;" id="keepTxt">비상 카드(우대권): 비어있음 · 카드 아래 [킵] 눌러 저장!</div>
+      </div>
+      <div id="handArea" class="hand"></div>
+      <div style="display:flex;gap:8px;margin-top:10px;justify-content:space-between;align-items:center;">
+        <span class="muted" id="turnInfo">카드 하나 꾹 눌러!</span>
+        <button class="btn btn-soft btn-sm" id="btnSkipTurn">🛡️ 방어만 하기</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="battle-log" id="battleLog">준비 끝! 카드 터치해서 혼내 줘!</div>
+    </div>
+  </section>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="tab-btn active" data-tab="hero"><span class="ic"><svg viewBox="0 0 64 64" width="24" height="24" style="display:block"><path d="M16 12 L8 22 L15 29 L19 25 L19 52 L45 52 L45 25 L49 29 L56 22 L48 12 L37 12 L32 22 L27 12 Z" fill="#1e1e24" stroke="#d4af37" stroke-width="2.2" stroke-linejoin="round"/><path d="M27 12 L32 26 L37 12" fill="none" stroke="#d4af37" stroke-width="2.4"/><rect x="19" y="37" width="26" height="5" fill="#111116" stroke="#d4af37" stroke-width="1.2"/><path d="M32 39 L26 49 M32 39 L38 49" stroke="#d4af37" stroke-width="2.6" stroke-linecap="round"/><text x="32" y="31" text-anchor="middle" font-size="8.4" font-weight="900" fill="#ffd84d" font-family="Pretendard,sans-serif">유단자</text></svg></span>유성</button>
+    <button class="tab-btn" data-tab="gacha"><span class="ic">⚡</span>뽑기</button>
+    <button class="tab-btn" data-tab="cards"><span class="ic">🃏</span>카드</button>
+    <button class="tab-btn" data-tab="deck"><span class="ic">🛡️</span>덱</button>
+    <button class="tab-btn" data-tab="battle"><span class="ic">⚔️</span>싸움</button>
+  </div>
+</nav>
+
+<!-- SUMMON OVERLAY (2-STEP SUSPENSE -> FLASH -> REVEAL) -->
+<div class="overlay" id="summonOverlay">
+  <div class="summon-box" id="summonBox">
+    <div id="suspenseStage" class="pack-stage mood-N" onclick="unsealPack()">
+      <div class="suspense-txt" id="suspenseTxt">두근두근… 뭐가 나올까?</div>
+      <div class="sealed-book" id="sealedBook">📖</div>
+      <div class="tap-hint" id="tapHint">👆 터치해서 열기!</div>
+    </div>
+    <div id="revealStage" class="hidden">
+      <div class="beam" id="summonBeam">빛난다!!</div>
+      <div class="reveal-grid" id="revealGrid"></div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-gold btn-sm" id="btnRevealAll">✨ 다 열기!</button>
+        <button class="btn btn-primary btn-sm" id="btnCloseSummon">좋았어!</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CARD MODAL -->
+<div class="overlay" id="cardModal">
+  <div class="modal-card" id="cardModalBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ================= AUDIO (3 BGM TRACKS + SFX) =================
+const bgmFiles = {
+  gacha: new Audio('bgm_gacha.mp3'),
+  battle: new Audio('bgm_battle.mp3'),
+  victory: new Audio('bgm_victory.mp3')
+};
+Object.values(bgmFiles).forEach(a=>{ a.loop=true; a.volume=0.35; });
+let bgmOn = true, bgmUnlocked = false, currentBgm = 'gacha';
+function playBgm(name){
+  currentBgm = name;
+  if(!bgmOn || !bgmUnlocked) return;
+  Object.entries(bgmFiles).forEach(([k,a])=>{
+    if(k===name){ a.play().catch(()=>{}); }
+    else { a.pause(); a.currentTime=0; }
+  });
+}
+function unlockBgm(){
+  if(bgmUnlocked) return;
+  bgmUnlocked = true;
+  if(bgmOn) playBgm(currentBgm);
+}
+document.addEventListener('pointerdown', unlockBgm, {once:true});
+document.addEventListener('click', unlockBgm, {once:true});
+document.getElementById('btnBgm').onclick = (e)=>{
+  e.stopPropagation();
+  bgmUnlocked = true;
+  bgmOn = !bgmOn;
+  document.getElementById('btnBgm').textContent = bgmOn ? '🔊' : '🔇';
+  if(bgmOn) playBgm(currentBgm);
+  else Object.values(bgmFiles).forEach(a=>a.pause());
+  buzz(30);
+};
+
+function sfx(type){
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    const ctx = new AC();
+    const now = ctx.currentTime;
+    const playTone = (f1,f2,dur,vol,wave='triangle',delay=0)=>{
+      const o=ctx.createOscillator(), g=ctx.createGain();
+      o.type=wave; o.frequency.setValueAtTime(f1,now+delay);
+      o.frequency.exponentialRampToValueAtTime(f2,now+delay+dur);
+      g.gain.setValueAtTime(vol,now+delay);
+      g.gain.exponentialRampToValueAtTime(.001,now+delay+dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(now+delay); o.stop(now+delay+dur+0.02);
+    };
+    if(type==='hit'){ playTone(210,75,.11,.1,'square'); }
+    else if(type==='crit'){ playTone(380,900,.14,.11,'sawtooth'); playTone(600,1200,.18,.08,'triangle',.06); }
+    else if(type==='thunder'){ playTone(120,38,.48,.22,'sawtooth',0); playTone(88,32,.55,.18,'square',.05); }
+    else if(type==='charge'){ playTone(220,520,.55,.09,'triangle',0); }
+    else if(type==='sr'){ playTone(523,784,.18,.1); playTone(784,1046,.22,.1,'triangle',.1); }
+    else if(type==='ssr'){ playTone(440,660,.16,.11,'triangle',0); playTone(660,880,.16,.11,'triangle',.09); playTone(880,1320,.3,.13,'triangle',.18); }
+    else if(type==='ur'){ playTone(523,1046,.18,.12,'sawtooth',0); playTone(659,1318,.18,.12,'triangle',.1); playTone(784,1568,.22,.13,'triangle',.2); playTone(1046,2093,.38,.12,'triangle',.3); }
+    else { playTone(580,760,.08,.06); }
+  } catch {}
+}
+
+// ================= HAPTICS (ANDROID VIBRATE) =================
+function buzz(pattern){
+  try { if(navigator.vibrate) navigator.vibrate(pattern); } catch {}
+}
+
+// ================= LIGHTNING + FLASH + PARTICLES + COMIC POP =================
+const fxCanvas = document.getElementById('fxCanvas');
+const fxCtx = fxCanvas.getContext('2d');
+let particles = [];
+function resizeFx(){ fxCanvas.width = innerWidth; fxCanvas.height = innerHeight; }
+addEventListener('resize', resizeFx); resizeFx();
+
+function spawnParticles(color, count=42){
+  const cx = innerWidth/2, cy = innerHeight*0.42;
+  for(let i=0;i<count;i++){
+    const ang = Math.random()*Math.PI*2;
+    const spd = 3 + Math.random()*11;
+    particles.push({
+      x:cx, y:cy,
+      vx:Math.cos(ang)*spd, vy:Math.sin(ang)*spd - 3,
+      r:3+Math.random()*6, c:color[i%color.length], life:1
+    });
+  }
+}
+function tickParticles(){
+  fxCtx.clearRect(0,0,fxCanvas.width,fxCanvas.height);
+  particles = particles.filter(p=>p.life>0);
+  for(const p of particles){
+    p.x+=p.vx; p.y+=p.vy; p.vy+=0.25; p.life-=0.024;
+    fxCtx.globalAlpha = Math.max(0,p.life);
+    fxCtx.fillStyle = p.c;
+    fxCtx.beginPath(); fxCtx.arc(p.x,p.y,p.r,0,Math.PI*2); fxCtx.fill();
+  }
+  fxCtx.globalAlpha=1;
+  requestAnimationFrame(tickParticles);
+}
+tickParticles();
+
+function lightningEffect(tier){
+  const svg = document.getElementById('lightningSvg');
+  const b1 = document.getElementById('bolt1');
+  const b2 = document.getElementById('bolt2');
+  const b3 = document.getElementById('bolt3');
+  const fl = document.getElementById('flashLayer');
+  const root = document.getElementById('appRoot');
+
+  b2.style.display = (tier==='SSR'||tier==='UR')?'block':'none';
+  b3.style.display = (tier==='UR')?'block':'none';
+  b1.setAttribute('stroke', tier==='UR'?'#ffffff':tier==='SSR'?'#fff7a8':'#e9d5ff');
+  svg.style.display = 'block';
+  fl.style.background = tier==='UR'?'rgba(255,230,245,.88)':tier==='SSR'?'rgba(255,245,170,.85)':'rgba(235,215,255,.7)';
+  fl.style.opacity = '1';
+
+  root.classList.remove('shake-hard'); void root.offsetWidth; root.classList.add('shake-hard');
+
+  if(tier==='UR'){
+    buzz([120,40,120,40,180,50,300]);
+    spawnParticles(['#ff5c99','#ffe066','#7df9ff','#c084fc','#ffffff'], 85);
+    sfx('ur');
+  } else if(tier==='SSR'){
+    buzz([100,50,150,50,230]);
+    spawnParticles(['#ffe066','#ffae00','#fff7c2','#ffffff'], 65);
+    sfx('ssr');
+  } else {
+    buzz([65,40,110]);
+    spawnParticles(['#c084fc','#e9d5ff','#ffffff'], 42);
+    sfx('sr');
+  }
+
+  setTimeout(()=>{ fl.style.opacity='0'; }, 110);
+  setTimeout(()=>{ fl.style.opacity= tier==='UR'?'.7':'0'; }, 190);
+  setTimeout(()=>{ fl.style.opacity='0'; svg.style.display='none'; }, tier==='UR'?520:360);
+}
+
+function comicPop(text, xPct=50, yPct=38){
+  const el = document.createElement('div');
+  el.className = 'comic-pop';
+  el.textContent = text;
+  el.style.left = xPct+'%';
+  el.style.top = yPct+'%';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 860);
+}
+
+// ================= GAME DATA (20/20 WATERCOLOR!) =================
+const RARITIES = ['N','R','SR','SSR','UR'];
+const R_LABEL = {N:'일반',R:'희귀',SR:'영웅',SSR:'전설',UR:'신화'};
+const R_MULT = {N:1.0,R:1.25,SR:1.55,SSR:1.95,UR:2.45};
+const R_COST = {N:35,R:55,SR:85,SSR:125,UR:190};
+const EV_SHARDS = [0,1,2,4,7]; // 쉬워진 진화!
+const EV_ESS = [0,15,35,70,120];
+
+const ABILITY_POOL = [
+  {id:'double', name:'2연타', desc:'한 번 더!', minR:'R'},
+  {id:'lifesteal', name:'냠냠흡수', desc:'HP 회복', minR:'N'},
+  {id:'shield', name:'방패', desc:'방어막+16', minR:'N'},
+  {id:'crit', name:'뻥치기', desc:'크리+20%', minR:'N'},
+  {id:'stun', name:'띠용', desc:'기절시키기', minR:'SR'},
+  {id:'burn', name:'앗뜨거', desc:'추가+14', minR:'R'},
+  {id:'heal', name:'호호치유', desc:'HP+20', minR:'N'},
+  {id:'fortune', name:'복주머니', desc:'돈+30%', minR:'N'},
+  {id:'guard', name:'탱크', desc:'피해감소', minR:'R'},
+  {id:'nova', name:'왕폭발', desc:'대박크리', minR:'SR'}
+];
+
+const CARD_CATALOG = [
+  // 6 YUSEONG HERO CARDS!
+  {id:'ys_star',    name:'별빛을 부르는 유성', baseR:'UR',  type:'공격', art:'art_yuseong_star.jpg',    atk:56, hp:46, def:14, ys:true},
+  {id:'ys_strike',  name:'유성의 첫 도약',     baseR:'SSR', type:'공격', art:'art_yuseong_landing.jpg', atk:42, hp:26, def:8,  ys:true},
+  {id:'ys_captain', name:'당당한 대장 유성',   baseR:'SSR', type:'방어', art:'art_yuseong_captain.jpg', atk:36, hp:38, def:15, ys:true},
+  {id:'ys_wind',    name:'바람을 타는 유성',   baseR:'SR',  type:'공격', art:'art_yuseong_wind.jpg',    atk:33, hp:24, def:7,  ys:true},
+  {id:'ys_parry',   name:'합기도 용사 유성',   baseR:'SR',  type:'방어', art:'art_yuseong_knight.jpg',  atk:26, hp:32, def:13, ys:true},
+  {id:'ys_scout',   name:'숲의 탐험가 유성',   baseR:'R',   type:'지원', art:'art_yuseong_scout.jpg',   atk:20, hp:26, def:9,  ys:true},
+  // 14 FAIRY-TALE CARDS!
+  {id:'dawn_crown',  name:'새벽빛 왕관',      baseR:'UR',  type:'방어', art:'art_dawn_crown.jpg',  atk:54, hp:42, def:13},
+  {id:'cloud_whale', name:'구름 바다 고래',   baseR:'SSR', type:'마법', art:'art_cloud_whale.jpg', atk:41, hp:34, def:9},
+  {id:'moon_harp',   name:'달빛 하프',        baseR:'SSR', type:'지원', art:'art_moon_harp.jpg',   atk:30, hp:38, def:11},
+  {id:'amber_bird',  name:'불사조 병아리',    baseR:'SR',  type:'마법', art:'art_amber_bird.jpg',  atk:34, hp:20, def:6},
+  {id:'moss_golem',  name:'이끼 파수꾼',      baseR:'SR',  type:'방어', art:'art_moss_golem.jpg',  atk:23, hp:40, def:15},
+  {id:'fm_star',     name:'별가루 마법사',    baseR:'SR',  type:'마법', art:'art_fairy_mage.jpg',  atk:32, hp:18, def:6},
+  {id:'fk_guard',    name:'햇살 기사',        baseR:'R',   type:'방어', art:'art_fairy_knight.jpg',atk:20, hp:30, def:11},
+  {id:'river_lance', name:'시냇물 창',        baseR:'R',   type:'공격', art:'art_river_lance.jpg', atk:22, hp:16, def:5},
+  {id:'candle_owl',  name:'촛불 부엉이',      baseR:'R',   type:'지원', art:'art_candle_owl.jpg',  atk:17, hp:18, def:6},
+  {id:'fox_bell',    name:'여우 방울',        baseR:'R',   type:'지원', art:'art_fox_bell.jpg',    atk:18, hp:22, def:5},
+  {id:'wood_sword',  name:'떡갈나무 목검',    baseR:'N',   type:'공격', art:'art_wood_sword.jpg',  atk:15, hp:11, def:3},
+  {id:'acorn_shd',   name:'도토리 방패',      baseR:'N',   type:'방어', art:'art_acorn_shd.jpg',   atk:9,  hp:24, def:9},
+  {id:'dew_drop',    name:'이슬 물약',        baseR:'N',   type:'지원', art:'art_dew_drop.jpg',    atk:7,  hp:20, def:4},
+  {id:'breeze_bow',  name:'바람 새총',        baseR:'N',   type:'공격', art:'art_breeze_bow.jpg',  atk:16, hp:9,  def:3},
+  // 5 CUTE FAIRY-TALE HEROINE CARDS (N/R/SR/SSR/UR)
+  {id:'girl_n',      name:'빵굽는 요정 민트', baseR:'N',   type:'지원', art:'art_girl_n.jpg',      atk:10, hp:24, def:5},
+  {id:'girl_r',      name:'바람 배달부 루루', baseR:'R',   type:'공격', art:'art_girl_r.jpg',      atk:23, hp:18, def:5},
+  {id:'girl_sr',     name:'별빛 궁수 아린',   baseR:'SR',  type:'공격', art:'art_girl_sr.jpg',     atk:35, hp:22, def:6},
+  {id:'girl_ssr',    name:'무지개 공주 세라', baseR:'SSR', type:'마법', art:'art_girl_ssr.jpg',    atk:43, hp:36, def:10},
+  {id:'girl_ur',     name:'은하 여왕 루나',   baseR:'UR',  type:'마법', art:'art_girl_ur.jpg',     atk:58, hp:44, def:14}
+];
+
+const STAGES = [
+  {name:'1장 · 방귀 버섯',      icon:'🍄', weak:'공격', resist:'지원', fav:'공격', hp:320,  atk:38,  gold:140, ess:30, tix:2},
+  {name:'2장 · 수다 까마귀',    icon:'🐦‍⬛', weak:'마법', resist:'공격', fav:'마법', hp:580,  atk:62,  gold:200, ess:45, tix:2},
+  {name:'3장 · 간지럼 멧돼지',  icon:'🐗', weak:'방어', resist:'마법', fav:'공격', hp:940,  atk:90,  gold:290, ess:65, tix:2},
+  {name:'4장 · 삐걱 태엽 로봇', icon:'🤖', weak:'마법', resist:'방어', fav:'방어', hp:1450, atk:126, gold:400, ess:90, tix:3},
+  {name:'5장 · 하품 용왕님',    icon:'🐉', weak:'공격', resist:'방어', fav:'마법', hp:2200, atk:172, gold:620, ess:140, tix:4}
+];
+const DIFF_META = {
+  easy:   {label:'쉬움',   hp:0.65, atk:0.62, rew:0.8, eqBonus:0},
+  normal: {label:'보통',   hp:0.85, atk:0.82, rew:1.0, eqBonus:1},
+  hard:   {label:'어려움', hp:1.25, atk:1.20, rew:1.6, eqBonus:2}
+};
+let curDiff = localStorage.getItem('sc_diff') || 'normal';
+if(!DIFF_META[curDiff]) curDiff = 'normal';
+
+function setDiff(d){
+  if(!DIFF_META[d]) return;
+  curDiff = d; localStorage.setItem('sc_diff', d);
+  document.querySelectorAll('#diffRow .pill').forEach(b=>b.classList.toggle('active', b.dataset.diff===d));
+  initBattle(); sfx('tap'); toast(`${DIFF_META[d].label} 난이도로 시작!`);
+}
+
+function getStageObj(idx){
+  const dm = DIFF_META[curDiff] || DIFF_META.normal;
+  let base;
+  if(idx < STAGES.length) base = STAGES[idx];
+  else {
+    const src = STAGES[idx % STAGES.length];
+    const loop = idx - STAGES.length + 1;
+    const mul = 1 + loop * 0.45;
+    base = {
+      name:`${idx+1}장 · ${src.name.split('·')[1].trim()} (강화)`,
+      icon:src.icon, weak:src.weak, resist:src.resist, fav:src.fav,
+      hp:Math.round(1450*mul), atk:Math.round(115*(1+loop*0.3)),
+      gold:Math.round(520*(1+loop*0.25)), ess:Math.round(115*(1+loop*0.25)), tix:3
+    };
+  }
+  return {
+    name: `${base.name} [${dm.label}]`,
+    icon: base.icon, weak: base.weak, resist: base.resist, fav: base.fav || '공격',
+    hp: Math.round(base.hp * dm.hp),
+    atk: Math.round(base.atk * dm.atk),
+    gold: Math.round(base.gold * dm.rew),
+    ess: Math.round(base.ess * dm.rew),
+    tix: Math.max(1, Math.round(base.tix * dm.rew)),
+    eqTix: dm.eqBonus
+  };
+}
+
+const YS_LINES = [
+  '“합기도 발차기 준비 끝!”',
+  '“우왕! 번개 카드 뽑자!”',
+  '“방귀 버섯? 한 방에 퍽!”',
+  '“오늘도 내가 1등이야!”',
+  '“배고파~ 밥 먹고 싸우자!”',
+  '“유성이 출동! 슈우웅~”'
+];
+const COMIC_HIT = ['돌려차기!','앞차기!','정권 지르기!','수도 내려치기!','옆차기!','쌍절곤 회오리!'];
+const COMIC_CRIT = ['뒤돌려차기!!','2단 옆차기!!','번개 쌍절곤 폭발!!','초필살 낙법 반격!!'];
+const HAPKIDO_DEF = ['원형 흘려막기!','전방 낙법!','손목 꺾기 반사!','안팔목 빗겨막기!','후방 회전 낙법!'];
+
+// Belt / Dan progression (실제 유성이네 도장 기준: 초록띠·품띠 없음!): 흰띠 → 노란띠 → 파란띠 → 빨간띠 → 검은띠 → 1단~20단!
+function getBelt(lv){
+  if(lv===1) return {name:'흰띠', bg:'#f8fafc', fg:'#2f2419', br:'#cbd5e1'};
+  if(lv===2) return {name:'노란띠', bg:'#fde047', fg:'#3b2200', br:'#ca8a04'};
+  if(lv===3) return {name:'파란띠', bg:'#60a5fa', fg:'#1e3a8a', br:'#2563eb'};
+  if(lv===4) return {name:'빨간띠', bg:'#f87171', fg:'#7f1d1d', br:'#dc2626'};
+  if(lv===5) return {name:'검은띠', bg:'#18181b', fg:'#ffd84d', br:'#d4af37'};
+  const dan = Math.min(20, lv - 5);
+  if(lv > 25) return {name:'20단+ 사범님', bg:'#18181b', fg:'#ffe066', br:'#f59e0b'};
+  return {name:`검은띠 ${dan}단`, bg:'#18181b', fg:'#ffd84d', br:'#d4af37'};
+}
+const COMIC_ENEMY_FAIL = ['코 파다 까먹음!','바나나 밟고 꽈당!','에취! 콧물 발사!','잠깐 하품 중~'];
+const PULL_QUIP = {
+  N:'방귀 버섯이 웃고 있다... 💨',
+  R:'오! 꽤 반짝이는데?',
+  SR:'우오오! 보라 번개 쳤다!! ⚡',
+  SSR:'와아악! 전설 대박이다!!',
+  UR:'엄마 불러와!! 신화 떴다!! 🌈'
+};
+
+// ================= STORAGE =================
+const loadJ = (k,d)=>{ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch{ return d; } };
+const saveJ = (k,v)=>localStorage.setItem(k,JSON.stringify(v));
+
+let res = loadJ('sc_res', {gold:700, ticket:10, eqTicket:10, ess:60});
+if(typeof res.eqTicket!=='number') res.eqTicket = 10;
+let heroState = loadJ('sc_hero', {active:'ys_scout', lv:1, xp:0, bonus:{hp:0,atk:0,def:0,spd:0,crit:0,luck:0}});
+if(!CARD_CATALOG.some(x=>x.id===heroState.active && x.ys)) heroState.active = 'ys_scout';
+let cards = loadJ('sc_cards', []);
+let deck = loadJ('sc_deck', []);
+let pity = loadJ('sc_pity', {sr:0, ssr:0, total:0});
+let stageIdx = loadJ('sc_stage', 0);
+let gachaLog = loadJ('sc_glog', []);
+let eqInv = loadJ('sc_eq_inv', []);
+let eqWear = loadJ('sc_eq_wear', {hat:null,top:null,bottom:null,cape:null,weapon1:null,weapon2:null,ring:null,neck:null});
+let gachaMode = 'card';
+
+// ================= 8-SLOT EQUIPMENT SYSTEM =================
+const EQ_SLOTS = [
+  {id:'hat',label:'모자',ic:'🧢'},
+  {id:'top',label:'상의',ic:'👕'},
+  {id:'bottom',label:'하의',ic:'👖'},
+  {id:'cape',label:'망토',ic:'🦸'},
+  {id:'weapon1',label:'무기1',ic:'⚔️'},
+  {id:'weapon2',label:'무기2',ic:'🛡️'},
+  {id:'ring',label:'반지',ic:'💍'},
+  {id:'neck',label:'목걸이',ic:'📿'}
+];
+const EQ_CATALOG = [
+  {id:'e_hat_straw', slot:'hat', name:'밀짚 모험 모자', ic:'👒', baseR:'N', hp:12, def:3, luck:2},
+  {id:'e_hat_crown', slot:'hat', name:'별빛 기사 투구', ic:'👑', baseR:'SSR', hp:42, def:12, crit:8, luck:6},
+  {id:'e_hat_wiz', slot:'hat', name:'구름 마법 모자', ic:'🧙', baseR:'SR', hp:26, atk:8, def:6, crit:5},
+  {id:'e_hat_rainbow', slot:'hat', name:'무지개 용왕 왕관', ic:'🌈', baseR:'UR', hp:65, atk:18, def:15, crit:12, luck:12},
+  {id:'e_top_dobok', slot:'top', name:'합기도 수련복', ic:'<svg viewBox="0 0 64 64" width="32" height="32" style="display:block;margin:0 auto"><path d="M16 12 L8 22 L15 29 L19 25 L19 52 L45 52 L45 25 L49 29 L56 22 L48 12 L37 12 L32 22 L27 12 Z" fill="#1e1e24" stroke="#d4af37" stroke-width="2" stroke-linejoin="round"/><path d="M27 12 L32 26 L37 12" fill="none" stroke="#d4af37" stroke-width="2.2"/><rect x="19" y="37" width="26" height="5" fill="#111116" stroke="#d4af37" stroke-width="1"/><path d="M32 39 L26 49 M32 39 L38 49" stroke="#d4af37" stroke-width="2.4" stroke-linecap="round"/><text x="32" y="31" text-anchor="middle" font-size="8.2" font-weight="900" fill="#ffd84d" font-family="Pretendard,sans-serif">유단자</text></svg>', baseR:'R', hp:28, atk:6, def:8, spd:2},
+  {id:'e_top_mail', slot:'top', name:'햇살 은갑옷', ic:'🛡️', baseR:'SR', hp:48, def:15, atk:5},
+  {id:'e_top_star', slot:'top', name:'별자리 용사복', ic:'✨', baseR:'SSR', hp:72, atk:14, def:18, crit:6},
+  {id:'e_bot_jeans', slot:'bottom', name:'튼튼 모험 바지', ic:'👖', baseR:'N', hp:14, def:4, spd:1},
+  {id:'e_bot_wind', slot:'bottom', name:'바람 달리기 바지', ic:'👟', baseR:'R', hp:22, def:7, spd:5},
+  {id:'e_bot_dragon', slot:'bottom', name:'용비늘 각반', ic:'🐉', baseR:'SSR', hp:55, def:16, spd:7, luck:5},
+  {id:'e_cape_leaf', slot:'cape', name:'초록 나뭇잎 망토', ic:'🍃', baseR:'N', hp:10, spd:3, luck:3},
+  {id:'e_cape_red', slot:'cape', name:'용감한 빨간 망토', ic:'🧣', baseR:'SR', hp:26, atk:10, spd:5, crit:5},
+  {id:'e_cape_galaxy', slot:'cape', name:'은하수 대장 망토', ic:'🌌', baseR:'UR', hp:60, atk:24, def:12, spd:9, crit:10},
+  {id:'e_w1_wood', slot:'weapon1', name:'떡갈나무 검', ic:'🗡️', baseR:'N', atk:10, crit:2},
+  {id:'e_w1_star', slot:'weapon1', name:'별똥별 한손검', ic:'⚔️', baseR:'SR', atk:28, crit:7, spd:2},
+  {id:'e_w1_great', slot:'weapon1', name:'무지개 대검(양손)', ic:'🔱', baseR:'SSR', twoHand:true, atk:64, hp:20, crit:12},
+  {id:'e_w1_thunder', slot:'weapon1', name:'천둥 용왕 창(양손)', ic:'⚡', twoHand:true, atk:88, hp:30, crit:16, spd:4},
+  {id:'e_w1_nun_wood', slot:'weapon1', name:'나무 쌍절곤', ic:'🥢', atk:22, spd:6, crit:6},
+  {id:'e_w1_nun_gold', slot:'weapon1', name:'별빛 황금 쌍절곤', ic:'🌟', atk:52, spd:10, crit:14, luck:6},
+  {id:'e_w1_nun_ur', slot:'weapon1', name:'번개 용왕 쌍절곤(양손)', ic:'🐉', twoHand:true, atk:96, hp:36, spd:14, crit:20, luck:8},
+  {id:'e_w2_acorn', slot:'weapon2', name:'도토리 둥근 방패', ic:'🛡️', baseR:'N', hp:16, def:6},
+  {id:'e_w2_dagger', slot:'weapon2', name:'번개 보조 단검', ic:'🔪', baseR:'R', atk:14, spd:4, crit:5},
+  {id:'e_w2_aegis', slot:'weapon2', name:'햇님 황금 방패', ic:'🌞', baseR:'SSR', hp:52, def:22, luck:4},
+  {id:'e_ring_candy', slot:'ring', name:'사탕 반짝 반지', ic:'🍬', baseR:'N', hp:8, luck:4},
+  {id:'e_ring_rub', slot:'ring', name:'불꽃 루비 반지', ic:'💍', baseR:'SR', atk:12, crit:8, luck:6},
+  {id:'e_ring_star', slot:'ring', name:'소원 별빛 반지', ic:'💫', baseR:'UR', atk:22, hp:35, crit:14, luck:14},
+  {id:'e_neck_clover', slot:'neck', name:'네잎클로버 목걸이', ic:'🍀', baseR:'R', hp:18, luck:10},
+  {id:'e_neck_bell', slot:'neck', name:'여우 황금 방울', ic:'🔔', baseR:'SR', atk:14, def:6, spd:4, luck:8},
+  {id:'e_neck_moon', slot:'neck', name:'달빛 수호 목걸이', ic:'🌙', baseR:'SSR', hp:48, atk:18, def:12, crit:7, luck:10}
+];
+
+const EQ_ENH_RATE = [100,100,85,75,65,55,45,35,25,15]; // +0->+1 ... +9->+10 (실패해도 파괴 없음!)
+
+function makeEquip(tpl, rOv){
+  const rarity = rOv || tpl.baseR;
+  const mul = (R_MULT[rarity]/R_MULT[tpl.baseR]) * (0.9 + Math.random()*0.26);
+  return {
+    uid:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+    tplId:tpl.id, slot:tpl.slot, rarity, twoHand:!!tpl.twoHand, enh:0,
+    hp:Math.round((tpl.hp||0)*mul), atk:Math.round((tpl.atk||0)*mul),
+    def:Math.round((tpl.def||0)*mul), spd:Math.round((tpl.spd||0)*mul),
+    crit:Math.round((tpl.crit||0)*mul), luck:Math.round((tpl.luck||0)*mul)
+  };
+}
+const eqTpl = id => EQ_CATALOG.find(x=>x.id===id)||EQ_CATALOG[0];
+const eqScore = e => e.atk*2.5 + e.hp*0.8 + e.def*1.8 + e.spd*1.4 + e.crit*2.4 + e.luck*1.2;
+
+if(eqInv.length===0){
+  ['e_hat_straw','e_top_dobok','e_bot_jeans','e_w1_wood','e_w2_acorn'].forEach(id=>{
+    const it=makeEquip(eqTpl(id)); eqInv.push(it); eqWear[it.slot]=it.uid;
+  });
+  saveJ('sc_eq_inv',eqInv); saveJ('sc_eq_wear',eqWear);
+}
+
+function persistAll(){
+  saveJ('sc_res',res); saveJ('sc_hero',heroState); saveJ('sc_cards',cards);
+  saveJ('sc_deck',deck); saveJ('sc_pity',pity); saveJ('sc_stage',stageIdx);
+  saveJ('sc_glog',gachaLog.slice(0,10));
+  saveJ('sc_eq_inv',eqInv); saveJ('sc_eq_wear',eqWear);
+}
+
+const ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const uid=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const tplById=id=>CARD_CATALOG.find(x=>x.id===id)||CARD_CATALOG[0];
+const abName=id=>(ABILITY_POOL.find(x=>x.id===id)||{name:id}).name;
+
+function makeCard(tpl, rOv){
+  const rarity = rOv || tpl.baseR;
+  const rMul = R_MULT[rarity]/R_MULT[tpl.baseR];
+  const roll = 0.9+Math.random()*0.25;
+  const abPool = ABILITY_POOL.filter(a=>RARITIES.indexOf(a.minR)<=RARITIES.indexOf(rarity));
+  return {
+    uid:uid(), tplId:tpl.id, rarity, lv:1, star:1, shards:0,
+    atk:Math.max(5,Math.round(tpl.atk*rMul*roll)),
+    hp:Math.max(8,Math.round(tpl.hp*rMul*roll)),
+    def:Math.max(2,Math.round(tpl.def*rMul*roll)),
+    abilities:[pick(abPool).id]
+  };
+}
+
+if(cards.length===0){
+  cards.push(makeCard(tplById('ys_scout')));
+  deck = cards.map(c=>c.uid);
+  persistAll();
+}
+
+function canEvolve(c){
+  return c.star < 5 && c.shards >= EV_SHARDS[c.star] && res.ess >= EV_ESS[c.star];
+}
+function cardPower(c){
+  return Math.round((c.atk*2.2+c.hp*0.9+c.def*1.5+c.abilities.length*14)*(1+(c.star-1)*0.28));
+}
+const OUTFIT_BONUS = {
+  ys_scout:   {hp:10, atk:3,  def:2,  spd:0, crit:0,  luck:5,  txt:'🍀행운+5 ❤️+10'},
+  ys_parry:   {hp:45, atk:6,  def:10, spd:0, crit:0,  luck:0,  txt:'❤️+45 🛡️+10'},
+  ys_wind:    {hp:15, atk:12, def:2,  spd:6, crit:5,  luck:0,  txt:'⚔️+12 💨+6 💥+5%'},
+  ys_captain: {hp:55, atk:14, def:12, spd:0, crit:4,  luck:4,  txt:'❤️+55 ⚔️+14 🛡️+12'},
+  ys_strike:  {hp:30, atk:24, def:6,  spd:4, crit:8,  luck:0,  txt:'⚔️+24 💥+8%'},
+  ys_star:    {hp:65, atk:34, def:10, spd:5, crit:12, luck:6,  txt:'⚔️+34 ❤️+65 💥+12%'}
+};
+
+function heroComputed(){
+  const uniq = new Set(cards.map(c=>c.tplId)).size;
+  const deckLv = deck.reduce((s,id)=>{ const c=cards.find(x=>x.uid===id); return s+(c?c.lv:0); },0);
+  const b = Math.floor(deckLv*0.8)+uniq*3;
+  const eqSum = {hp:0,atk:0,def:0,spd:0,crit:0,luck:0};
+  Object.values(eqWear).forEach(uid=>{
+    const it=eqInv.find(x=>x.uid===uid);
+    if(it){ eqSum.hp+=it.hp; eqSum.atk+=it.atk; eqSum.def+=it.def; eqSum.spd+=it.spd; eqSum.crit+=it.crit; eqSum.luck+=it.luck; }
+  });
+  const ob = OUTFIT_BONUS[heroState.active] || {hp:0,atk:0,def:0,spd:0,crit:0,luck:0};
+  return {
+    uniq, deckLv, eqSum, ob,
+    hp: 130+heroState.bonus.hp+b*3+(heroState.lv-1)*12+eqSum.hp+ob.hp,
+    atk: 24+heroState.bonus.atk+b+(heroState.lv-1)*4+eqSum.atk+ob.atk,
+    def: 12+heroState.bonus.def+Math.floor(b*0.5)+(heroState.lv-1)*2+eqSum.def+ob.def,
+    spd: 15+heroState.bonus.spd+eqSum.spd+ob.spd,
+    crit: 14+heroState.bonus.crit+eqSum.crit+ob.crit,
+    luck: 18+heroState.bonus.luck+eqSum.luck+ob.luck
+  };
+}
+
+let toastTimer;
+function toast(m){
+  const el=document.getElementById('toast');
+  el.textContent=m; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2000);
+}
+
+// ================= RENDER =================
+let activeFilter = 'ALL';
+function renderHud(){
+  document.getElementById('rGold').textContent = res.gold.toLocaleString();
+  document.getElementById('rTicket').textContent = res.ticket;
+  document.getElementById('rEqTicket').textContent = res.eqTicket;
+  document.getElementById('rEss').textContent = res.ess;
+}
+
+function renderHero(){
+  const c = heroComputed();
+  const curTpl = tplById(heroState.active);
+  document.getElementById('heroMainImg').src = curTpl.art;
+  const need = heroState.lv*300;
+  const b = getBelt(heroState.lv);
+  document.getElementById('heroLvTxt').innerHTML = `<span style="background:${b.bg};color:${b.fg};border:1.5px solid ${b.br};padding:2px 9px;border-radius:99px;font-size:12px;">${b.name}</span> <span>합기도 용사</span>`;
+  document.getElementById('heroXpTxt').textContent = `XP ${heroState.xp}/${need}`;
+  document.getElementById('heroXpBar').style.width = Math.min(100,(heroState.xp/need)*100)+'%';
+  document.getElementById('heroStats').innerHTML = [
+    ['❤️ HP',c.hp],['⚔️ 힘',c.atk],['🛡️ 방어',c.def],['💨 빠름',c.spd],['💥 크리',c.crit+'%'],['🍀 행운',c.luck]
+  ].map(([k,v])=>`<div class="stat-box"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+
+  // Render 8-Slot Equipment Board
+  const w1 = eqInv.find(x=>x.uid===eqWear.weapon1);
+  const w2Locked = w1 && w1.twoHand;
+  document.getElementById('eqGrid').innerHTML = EQ_SLOTS.map(s=>{
+    if(s.id==='weapon2' && w2Locked){
+      return `<div class="eq-slot" style="opacity:.5;" onclick="openSlot('weapon2')"><span class="eic">🔒</span><div class="elbl">${s.label}</div><div class="ename">양손 사용중</div></div>`;
+    }
+    const it = eqInv.find(x=>x.uid===eqWear[s.id]);
+    if(!it) return `<div class="eq-slot" onclick="openSlot('${s.id}')"><span class="eic" style="opacity:.4;">${s.ic}</span><div class="elbl">${s.label}</div><div class="ename">비어있음</div></div>`;
+    const t = eqTpl(it.tplId);
+    return `<div class="eq-slot filled r-${it.rarity}" onclick="openSlot('${s.id}')">
+      ${it.twoHand?`<span class="eq-two">양손</span>`:''}
+      <span class="eic">${t.ic}</span>
+      <div class="elbl">${s.label} · ${it.rarity}</div>
+      <div class="ename">${(it.enh?`<b style="color:#b45309">+${it.enh}</b> `:'')+t.name}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('ysCloset').innerHTML = CARD_CATALOG.filter(x=>x.ys).map(t=>{
+    const own = cards.some(k=>k.tplId===t.id);
+    const sel = heroState.active===t.id;
+    const ob = OUTFIT_BONUS[t.id];
+    return `<div class="card r-${t.baseR}" style="${sel?'box-shadow:0 0 0 3px #2f9473;':''}${own?'':'opacity:.45;'}" onclick="pickOutfit('${t.id}',${own})">
+      <div class="card-art"><img src="${t.art}" alt="${t.name}"><span class="r-badge rb-${t.baseR}">${t.baseR}</span></div>
+      <div class="card-body"><div class="card-title">${t.name}</div><div style="font-size:10px;color:#b45309;font-weight:800;margin-bottom:2px;">${ob?ob.txt:''}</div><div class="muted" style="font-size:10.5px;">${sel?'✓ 착용중':own?'입기':'뽑기 필요'}</div></div>
+    </div>`;
+  }).join('');
+}
+
+function pickOutfit(id, own){
+  if(!own){ toast('뽑기로 이 유성 카드를 얻어 봐!'); buzz(35); return; }
+  heroState.active = id; saveJ('sc_hero',heroState);
+  sfx('tap'); buzz(35); renderHero(); comicPop('변신!!', 50, 32);
+}
+
+document.getElementById('heroPic').onclick = ()=>{
+  document.getElementById('heroSpeech').textContent = pick(YS_LINES);
+  buzz(40); sfx('tap');
+  comicPop(pick(['얍!','헤헤!','하압!','앗!']), ri(35,65), 28);
+};
+
+function openSlot(slotId){
+  const s = EQ_SLOTS.find(x=>x.id===slotId);
+  const list = eqInv.filter(x=>x.slot===slotId).sort((a,b)=>eqScore(b)-eqScore(a));
+  const curId = eqWear[slotId];
+  const statTxt = e => [e.atk?`⚔️${e.atk}`:'',e.hp?`❤️${e.hp}`:'',e.def?`🛡️${e.def}`:'',e.spd?`💨${e.spd}`:'',e.crit?`💥${e.crit}%`:'',e.luck?`🍀${e.luck}`:''].filter(Boolean).join(' ');
+  document.getElementById('cardModalBody').innerHTML = `
+    <div class="row" style="margin-bottom:8px;">
+      <div style="font-size:19px;">${s.ic} ${s.label} 장비 고르기</div>
+      <button class="btn btn-soft btn-sm" onclick="closeCard()">닫기</button>
+    </div>
+    ${list.length ? list.map(e=>{
+      const t=eqTpl(e.tplId), on=e.uid===curId;
+      const nextRate = (e.enh||0)>=10 ? null : EQ_ENH_RATE[e.enh||0];
+      return `<div class="eq-list-item ${on?'on':''}" onclick="wearEquip('${slotId}','${e.uid}')">
+        <div style="font-size:30px;">${t.ic}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:14.5px;">[${e.rarity}] ${e.enh?`<b style="color:#b45309">+${e.enh}</b> `:''}${t.name} ${e.twoHand?'(양손)':''}</div>
+          <div class="muted" style="font-size:11.5px;">${statTxt(e)}${nextRate!==null?` · 다음강화 ${nextRate}%`:' · MAX!'}</div>
+        </div>
+        <span style="font-size:12px;">${on?'✓ 장착중':'입기'}</span>
+      </div>`;
+    }).join('') : '<div class="muted" style="padding:14px 0;text-align:center;">이 칸 장비가 아직 없어! 장비 뽑기 해 봐!</div>'}
+    ${curId?`<button class="btn btn-soft" style="width:100%;margin-top:6px;" onclick="unwearEquip('${slotId}')">벗기</button>`:''}
+  `;
+  document.getElementById('cardModal').classList.add('show');
+}
+function wearEquip(slotId, uid){
+  const it = eqInv.find(x=>x.uid===uid); if(!it) return;
+  if(slotId==='weapon1' && it.twoHand) eqWear.weapon2 = null;
+  if(slotId==='weapon2'){
+    const w1 = eqInv.find(x=>x.uid===eqWear.weapon1);
+    if(w1 && w1.twoHand){ eqWear.weapon1 = null; toast('양손 무기 해제 → 보조 장착!'); }
+  }
+  eqWear[slotId] = uid; saveJ('sc_eq_wear',eqWear);
+  sfx('tap'); renderHero(); openSlot(slotId); comicPop('착용!!',50,34);
+}
+function unwearEquip(slotId){
+  eqWear[slotId]=null; saveJ('sc_eq_wear',eqWear); renderHero(); openSlot(slotId);
+}
+document.getElementById('btnAutoEq').onclick = ()=>{
+  EQ_SLOTS.forEach(s=>{
+    const best = eqInv.filter(x=>x.slot===s.id).sort((a,b)=>eqScore(b)-eqScore(a))[0];
+    if(best) eqWear[s.id] = best.uid;
+  });
+  const w1 = eqInv.find(x=>x.uid===eqWear.weapon1);
+  if(w1 && w1.twoHand) eqWear.weapon2 = null;
+  saveJ('sc_eq_wear',eqWear); renderHero(); sfx('sr'); comicPop('완전무장!!',50,34); toast('제일 센 장비로 자동 장착!');
+};
+document.getElementById('btnMeltEq').onclick = ()=>{
+  const worn = new Set(Object.values(eqWear).filter(Boolean));
+  const keep = [], sold = [];
+  eqInv.forEach(e=>{ if(worn.has(e.uid)) keep.push(e); else sold.push(e); });
+  if(!sold.length){ toast('정리할 남는 장비가 없어!'); return; }
+  let gain = 0;
+  sold.forEach(e=>{ gain += e.rarity==='UR'?55:e.rarity==='SSR'?35:e.rarity==='SR'?20:e.rarity==='R'?12:6; });
+  eqInv = keep; res.ess += gain; persistAll(); renderAll(); sfx('sr');
+  comicPop(`💎+${gain}!`,50,36); toast(`안 쓰는 장비 ${sold.length}개 정리 → 💎+${gain}`);
+};
+
+function setGachaMode(m){
+  gachaMode = m;
+  document.getElementById('modeCardBtn').className = m==='card'?'btn btn-gold':'btn btn-soft';
+  document.getElementById('modeEquipBtn').className = m==='equip'?'btn btn-gold':'btn btn-soft';
+  document.getElementById('gachaTitle').textContent = m==='card'?'🎁 마법 카드 뽑기!':'⚔️ 전설 장비 뽑기!';
+  document.getElementById('gachaSub').textContent = m==='card'?'번개 치면 대박 카드!! ⚡':'쌍절곤·방패·망토·왕관 펑펑!! ⚡';
+  document.getElementById('btnPull1').textContent = m==='card'?'🎫 카드 1장 뽑기':'⚔️ 장비 1개 뽑기';
+  document.getElementById('btnPull10').textContent = m==='card'?'⚡ 카드 10장 와르르!':'⚡ 장비 10개 와르르!';
+  document.getElementById('btnBuyTicket').textContent = m==='card'?'🪙 150G → 카드권 1장':'🪙 150G → 장비권 1장';
+  sfx('tap');
+}
+
+function renderGacha(){
+  document.getElementById('pitySR').textContent = `SR+ ${pity.sr}/20`;
+  document.getElementById('pitySSR').textContent = `SSR+ ${pity.ssr}/50`;
+  document.getElementById('gachaLog').innerHTML = gachaLog.length ? gachaLog.map(x=>`<div style="padding:3px 0;border-bottom:1px dashed var(--line);">${x}</div>`).join('') : '아직 없음! 어서 뽑아 봐!';
+}
+
+const TYPE_META = {
+  '공격': {ic:'✊', name:'바위', bg:'#ef4444', fg:'#fff'},
+  '방어': {ic:'🖐️', name:'보',   bg:'#2563eb', fg:'#fff'},
+  '마법': {ic:'✌️', name:'가위', bg:'#7c3aed', fg:'#fff'},
+  '지원': {ic:'💚', name:'회복', bg:'#16a34a', fg:'#fff'}
+};
+function typeBadgeHtml(t){
+  const m = TYPE_META[t] || {ic:'✦', name:t, bg:'#64748b', fg:'#fff'};
+  return `<span style="display:inline-flex;align-items:center;gap:2px;background:${m.bg};color:${m.fg};font-size:10.5px;font-weight:900;padding:1px 7px;border-radius:99px;line-height:1.35;">${m.ic} ${m.name}</span>`;
+}
+function cardHtml(c, opts={}){
+  const tpl = tplById(c.tplId);
+  const inDeck = deck.includes(c.uid);
+  const readyEv = !opts.noEvOverlay && canEvolve(c);
+  const bTag = opts.matchTag || '';
+  return `<div class="card r-${c.rarity} ${inDeck && !opts.hideDeckTag?'in-deck':''}" id="${opts.domId||''}" style="${opts.matchGlow?`box-shadow:0 0 0 3px ${opts.matchGlow}, 0 6px 14px rgba(0,0,0,.22);`:''}" onclick="${readyEv ? `quickEvolve('${c.uid}',event)` : (opts.onclick || `openCard('${c.uid}')`)}">
+    <div class="card-art">
+      <img src="${tpl.art}" alt="${tpl.name}">
+      <span class="r-badge rb-${c.rarity}">${c.rarity}</span>
+      <span class="card-stars">${'★'.repeat(c.star)}</span>
+      ${bTag?`<span style="position:absolute;bottom:4px;left:4px;background:${opts.matchGlow||'#111'};color:#fff;font-size:10.5px;font-weight:900;padding:2px 6px;border-radius:99px;border:1.5px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.3);z-index:2;">${bTag}</span>`:''}
+      ${['SR','SSR','UR'].includes(c.rarity)?`<span class="sparkle-dot" style="top:8px;right:10px;">✨</span>`:''}
+      ${['SSR','UR'].includes(c.rarity)?`<span class="sparkle-dot" style="bottom:20px;right:8px;animation-delay:.7s;">⭐</span>`:''}
+      ${readyEv?`<div class="ev-badge"><span class="ev-pill">✨ 진화 UP!</span></div>`:''}
+    </div>
+    <div class="card-body">
+      <div style="margin-bottom:2px;">${typeBadgeHtml(tpl.type)}</div>
+      <div class="card-title">${tpl.name}</div>
+      <div class="card-meta"><span>Lv.${c.lv}</span><span>⚔️${c.atk}</span></div>
+      <div>${c.abilities.slice(0,2).map(a=>`<span class="ab-chip">${abName(a)}</span>`).join('')}</div>
+      ${opts.showShards?`<div class="muted" style="font-size:10px;">조각 ${c.shards}/${EV_SHARDS[c.star]||'MAX'}</div>`:''}
+    </div>
+  </div>`;
+}
+
+function renderCards(){
+  document.getElementById('cardCount').textContent = new Set(cards.map(c=>c.tplId)).size;
+  const flt = ['ALL','UR','SSR','SR','R','N'];
+  document.getElementById('cardFilters').innerHTML = flt.map(f=>`<button class="pill ${activeFilter===f?'active':''}" onclick="setFilter('${f}')">${f==='ALL'?'전체':f}</button>`).join('');
+  const list = cards.filter(c=>activeFilter==='ALL'||c.rarity===activeFilter)
+    .sort((a,b)=>(canEvolve(b)?1:0)-(canEvolve(a)?1:0) || RARITIES.indexOf(b.rarity)-RARITIES.indexOf(a.rarity) || cardPower(b)-cardPower(a));
+  document.getElementById('cardGrid').innerHTML = list.map(c=>cardHtml(c,{showShards:true})).join('');
+}
+function setFilter(f){ activeFilter=f; renderCards(); }
+
+function renderDeck(){
+  const dCards = deck.map(id=>cards.find(c=>c.uid===id)).filter(Boolean);
+  document.getElementById('deckCount').textContent = dCards.length;
+  document.getElementById('deckPowerTxt').textContent = `힘: ${dCards.reduce((s,c)=>s+cardPower(c),0).toLocaleString()}`;
+  document.getElementById('deckGrid').innerHTML = dCards.map(c=>cardHtml(c,{hideDeckTag:true,noEvOverlay:true,onclick:`toggleDeck('${c.uid}')`})).join('');
+  const pool = cards.filter(c=>!deck.includes(c.uid)).sort((a,b)=>cardPower(b)-cardPower(a));
+  document.getElementById('deckPoolGrid').innerHTML = pool.length ? pool.map(c=>cardHtml(c,{noEvOverlay:true,onclick:`toggleDeck('${c.uid}')`})).join('') : '<div class="muted">다 출전 중!</div>';
+}
+
+function toggleDeck(id){
+  if(deck.includes(id)){
+    if(deck.length<=1){ toast('최소 1장은 필요해!'); buzz(35); return; }
+    deck = deck.filter(x=>x!==id);
+  } else {
+    if(deck.length>=8){ toast('8장이 최대야!'); buzz(35); return; }
+    deck.push(id);
+  }
+  saveJ('sc_deck',deck); sfx('tap'); buzz(25);
+  renderDeck(); renderHero(); renderCards();
+}
+document.getElementById('btnAutoDeck').onclick = ()=>{
+  deck = [...cards].sort((a,b)=>cardPower(b)-cardPower(a)).slice(0,8).map(c=>c.uid);
+  saveJ('sc_deck',deck); sfx('sr'); buzz([40,30,60]); renderDeck(); renderHero(); toast('최강 8장 장착!');
+};
+
+// ================= INSTANT EVOLVE + BATCH =================
+function quickEvolve(id, ev){
+  if(ev) ev.stopPropagation();
+  const c = cards.find(x=>x.uid===id);
+  if(!c || !canEvolve(c)) return;
+  const needSh=EV_SHARDS[c.star], needEs=EV_ESS[c.star];
+  c.shards-=needSh; res.ess-=needEs; c.star+=1;
+  c.atk=Math.round(c.atk*1.3); c.hp=Math.round(c.hp*1.3); c.def=Math.round(c.def*1.25);
+  let promo='';
+  const riIdx=RARITIES.indexOf(c.rarity);
+  if(c.star%2===1 && riIdx<RARITIES.length-1){ c.rarity=RARITIES[riIdx+1]; promo=` → [${c.rarity}]!`; }
+  heroState.xp+=65;
+  lightningEffect(c.rarity==='UR'?'UR':c.rarity==='SSR'?'SSR':'SR');
+  comicPop(`★${c.star} 진화!!${promo}`, 50, 38);
+  persistAll(); renderAll();
+  toast(`⚡ ${tplById(c.tplId).name} ★${c.star} 진화!${promo}`);
+}
+
+document.getElementById('btnEvolveAll').onclick = ()=>{
+  let cnt=0;
+  cards.forEach(c=>{
+    while(canEvolve(c)){
+      c.shards-=EV_SHARDS[c.star]; res.ess-=EV_ESS[c.star]; c.star+=1;
+      c.atk=Math.round(c.atk*1.3); c.hp=Math.round(c.hp*1.3); c.def=Math.round(c.def*1.25);
+      const riIdx=RARITIES.indexOf(c.rarity);
+      if(c.star%2===1 && riIdx<RARITIES.length-1) c.rarity=RARITIES[riIdx+1];
+      heroState.xp+=50; cnt++;
+    }
+  });
+  if(!cnt){ toast('지금 진화 가능한 카드 없음!'); buzz(30); return; }
+  lightningEffect('SSR'); comicPop(`${cnt}회 폭풍 진화!!`,50,36);
+  persistAll(); renderAll(); toast(`⚡ 한 번에 ${cnt}회 진화 완료!`);
+};
+
+document.getElementById('btnRecycle').onclick = ()=>{
+  let gained=0;
+  cards.forEach(c=>{
+    if(c.star>=5 && c.shards>0){
+      gained += c.shards*15; c.shards=0;
+    }
+  });
+  if(!gained){ toast('★5 카드의 남는 조각이 없어!'); buzz(30); return; }
+  res.ess+=gained; persistAll(); renderAll(); sfx('sr'); buzz(50);
+  comicPop(`💎 +${gained}!`,50,38); toast(`남는 조각 분해 → 💎+${gained}`);
+};
+
+// ================= GACHA =================
+function rollRarity(forceMin='N'){
+  pity.total++; pity.sr++; pity.ssr++;
+  let r;
+  if(pity.ssr>=50){ r=Math.random()<0.22?'UR':'SSR'; }
+  else if(pity.sr>=20){ r=Math.random()<0.32?'SSR':'SR'; }
+  else {
+    const x=Math.random()*100;
+    if(x<1.5) r='UR';
+    else if(x<7.5) r='SSR';
+    else if(x<23) r='SR';
+    else if(x<55) r='R';
+    else r='N';
+  }
+  if(RARITIES.indexOf(r)<RARITIES.indexOf(forceMin)) r=forceMin;
+  if(r==='SSR'||r==='UR'){ pity.ssr=0; pity.sr=0; } else if(r==='SR') pity.sr=0;
+  return r;
+}
+
+let currentPulls = [], pendingMaxR = 'N', teaserTimer = null, packSealed = false;
+function doPull(n){
+  if(gachaMode==='equip'){
+    if(res.eqTicket<n){ toast(`장비 뽑기권 ${n}장 필요해!`); return; }
+    res.eqTicket-=n; currentPulls=[];
+  } else {
+    if(res.ticket<n){ toast(`카드 뽑기권 ${n}장 필요해!`); return; }
+    res.ticket-=n; currentPulls=[];
+  }
+  let maxR='N';
+  if(gachaMode==='equip'){
+    let enhOk=0, enhFail=0;
+    for(let i=0;i<n;i++){
+      const r=rollRarity(n===10&&i===9?'R':'N');
+      if(RARITIES.indexOf(r)>RARITIES.indexOf(maxR)) maxR=r;
+      const pool=EQ_CATALOG.filter(t=>t.baseR===r);
+      const tpl=pick(pool.length?pool:EQ_CATALOG);
+      const ex=eqInv.find(e=>e.tplId===tpl.id);
+      if(ex){
+        const curEnh = ex.enh||0;
+        if(curEnh>=10){
+          const essGain=r==='UR'?75:r==='SSR'?48:r==='SR'?28:r==='R'?16:8;
+          res.ess+=essGain;
+          currentPulls.push({kind:'equip',tpl,r,eq:ex,mode:'max',essGain,opened:false});
+        } else {
+          const rate = EQ_ENH_RATE[curEnh];
+          const ok = Math.random()*100 < rate;
+          if(ok){
+            ex.enh = curEnh + 1;
+            ['hp','atk','def','spd','crit','luck'].forEach(k=>{ if(ex[k]) ex[k]=Math.max(ex[k]+1, Math.round(ex[k]*1.15)); });
+            enhOk++;
+            currentPulls.push({kind:'equip',tpl,r,eq:ex,mode:'enh_ok',newEnh:ex.enh,rate,opened:false});
+          } else {
+            const essGain=r==='UR'?30:r==='SSR'?20:r==='SR'?14:r==='R'?9:6;
+            res.ess+=essGain; enhFail++;
+            currentPulls.push({kind:'equip',tpl,r,eq:ex,mode:'enh_fail',tryEnh:curEnh+1,rate,essGain,opened:false});
+          }
+        }
+      } else {
+        const ne=makeEquip(tpl,r); eqInv.push(ne);
+        currentPulls.push({kind:'equip',tpl,r,eq:ne,mode:'new',opened:false});
+      }
+    }
+    pendingMaxR = maxR;
+    const eSum = (enhOk||enhFail)?` (강화성공 ${enhOk}·실패 ${enhFail}, 파괴없음)`:'';
+    gachaLog.unshift(`장비 ${n}개 → 최고 [${maxR}]${eSum}`);
+  } else {
+    for(let i=0;i<n;i++){
+      const r=rollRarity(n===10&&i===9?'R':'N');
+      if(RARITIES.indexOf(r)>RARITIES.indexOf(maxR)) maxR=r;
+      const pool=CARD_CATALOG.filter(t=>t.baseR===r);
+      const tpl=pick(pool.length?pool:CARD_CATALOG);
+      const ex=cards.find(c=>c.tplId===tpl.id);
+      if(ex){
+        ex.shards+=1;
+        const essGain=r==='UR'?45:r==='SSR'?28:r==='SR'?16:r==='R'?10:5;
+        res.ess+=essGain;
+        currentPulls.push({kind:'card',tpl,r,dup:true,essGain,card:ex,opened:false});
+      } else {
+        const nc=makeCard(tpl,r); cards.push(nc);
+        if(deck.length<8) deck.push(nc.uid);
+        currentPulls.push({kind:'card',tpl,r,dup:false,card:nc,opened:false});
+      }
+    }
+    pendingMaxR = maxR;
+    gachaLog.unshift(`카드 ${n}장 → 최고 [${maxR}] ${PULL_QUIP[maxR]}`);
+  }
+  heroState.xp+=n*10;
+  persistAll(); renderAll();
+
+  // STEP 1: Dramatic Suspense Sealed Pack! (No instant reveal)
+  packSealed = true;
+  clearInterval(teaserTimer);
+  const st = document.getElementById('suspenseStage');
+  const rev = document.getElementById('revealStage');
+  const bk = document.getElementById('sealedBook');
+  const txt = document.getElementById('suspenseTxt');
+  const hint = document.getElementById('tapHint');
+
+  st.className = 'pack-stage mood-N';
+  st.classList.remove('hidden');
+  rev.classList.add('hidden');
+  bk.className = 'sealed-book';
+  bk.textContent = '📖';
+  txt.textContent = '두근두근… 마법책이 깨어나고 있어!';
+  hint.textContent = '잠깐 기다려 봐…';
+  hint.style.visibility = 'hidden';
+  document.getElementById('summonOverlay').classList.add('show');
+  sfx('charge');
+
+  // Escalate mood after 700ms suspense pause!
+  setTimeout(()=>{
+    if(!packSealed) return;
+    st.className = `pack-stage mood-${maxR}`;
+    if(maxR==='UR'){
+      bk.className = 'sealed-book storm'; bk.textContent = '🌈';
+      txt.textContent = '우와악!! 하늘이 갈라진다!! 번개 폭풍!!';
+      lightningEffect('UR'); sfx('thunder');
+      teaserTimer = setInterval(()=>{ if(packSealed) lightningEffect('UR'); }, 1150);
+    } else if(maxR==='SSR'){
+      bk.className = 'sealed-book storm'; bk.textContent = '⚡';
+      txt.textContent = '어어?! 황금 번개가 친다!! 대박 예감!!';
+      lightningEffect('SSR'); sfx('thunder');
+      teaserTimer = setInterval(()=>{ if(packSealed) lightningEffect('SSR'); }, 1350);
+    } else if(maxR==='SR'){
+      bk.className = 'sealed-book wobble'; bk.textContent = '🔮';
+      txt.textContent = '오오! 보랏빛 기운이 꿈틀거려!';
+      lightningEffect('SR');
+    } else if(maxR==='R'){
+      bk.className = 'sealed-book wobble'; bk.textContent = '✨';
+      txt.textContent = '반짝반짝! 좋은 게 든 것 같아!';
+      sfx('tap');
+    } else {
+      bk.className = 'sealed-book wobble'; bk.textContent = '📖';
+      txt.textContent = '음… 조용하네? 열어 볼까!';
+    }
+    hint.textContent = '👆 터치해서 열기!!';
+    hint.style.visibility = 'visible';
+  }, 750);
+}
+
+function unsealPack(){
+  if(!packSealed) return;
+  const hint = document.getElementById('tapHint');
+  if(hint.style.visibility === 'hidden') return;
+  packSealed = false;
+  clearInterval(teaserTimer);
+
+  // STEP 2: Blinding White/Gold Flash Explosion -> Reveal!
+  const fl = document.getElementById('flashLayer');
+  const maxR = pendingMaxR;
+  fl.style.background = maxR==='UR'?'rgba(255,255,255,1)':maxR==='SSR'?'rgba(255,248,190,1)':maxR==='SR'?'rgba(240,220,255,.95)':'rgba(255,255,255,.88)';
+  fl.style.opacity = '1';
+  if(['SR','SSR','UR'].includes(maxR)){ sfx('thunder'); lightningEffect(maxR); }
+  else { sfx('ssr'); spawnParticles(['#ffe066','#ffffff','#8fd3f4'], 45); }
+
+  setTimeout(()=>{
+    document.getElementById('suspenseStage').classList.add('hidden');
+    document.getElementById('revealStage').classList.remove('hidden');
+    const beam = document.getElementById('summonBeam');
+    beam.className = `beam r-${maxR}`;
+    beam.textContent = PULL_QUIP[maxR];
+    renderRevealGrid();
+    fl.style.opacity = '0';
+  }, 190);
+}
+
+function renderRevealGrid(){
+  document.getElementById('revealGrid').innerHTML = currentPulls.map((p,i)=>{
+    if(!p.opened){
+      const hi = ['SR','SSR','UR'].includes(p.r);
+      return `<div class="rev-card back ${hi?'high':''}" onclick="openPull(${i})">${hi?'⚡ 터치!!':'✦ 열기'}</div>`;
+    }
+    if(p.kind==='equip'){
+      let badge = `${p.eq.twoHand?'양손 · ':''}장비 NEW!`;
+      if(p.mode==='enh_ok') badge = `<b style="color:#b45309">🎉 +${p.newEnh} 강화 성공!</b>`;
+      else if(p.mode==='enh_fail') badge = `<span style="color:#64748b">+${p.tryEnh} 실패·보호! 💎+${p.essGain}</span>`;
+      else if(p.mode==='max') badge = `MAX강화! 💎+${p.essGain}`;
+      return `<div class="rev-card open r-${p.r}" style="position:relative;border-width:2.5px;padding:8px 4px;background:#fffdf8;">
+        <span class="r-badge rb-${p.r}" style="position:static;display:inline-block;margin-bottom:4px;">${p.r}</span>
+        <div style="font-size:38px;line-height:1.1;margin:2px 0 6px;">${p.tpl.ic}</div>
+        <div style="font-size:10.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;">${p.eq.enh?`+${p.eq.enh} `:''}${p.tpl.name}</div>
+        <div class="muted" style="font-size:9px;line-height:1.25;">${badge}</div>
+      </div>`;
+    }
+    return `<div class="rev-card open r-${p.r}" style="border-width:2.5px;">
+      <div style="aspect-ratio:3/3.4;overflow:hidden;position:relative;">
+        <img src="${p.tpl.art}" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <span class="r-badge rb-${p.r}">${p.r}</span>
+      </div>
+      <div style="padding:3px 4px;font-size:10.5px;text-align:left;">
+        <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.tpl.name}</div>
+        <div class="muted" style="font-size:9.5px;">${p.dup?`조각+1 💎+${p.essGain}`:`NEW!`}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function openPull(i){
+  const p=currentPulls[i]; p.opened=true;
+  if(p.r==='UR'||p.r==='SSR'||p.r==='SR') lightningEffect(p.r);
+  else { sfx('tap'); buzz(25); }
+  renderRevealGrid();
+}
+document.getElementById('btnRevealAll').onclick=()=>{
+  let best='N';
+  currentPulls.forEach(p=>{ p.opened=true; if(RARITIES.indexOf(p.r)>RARITIES.indexOf(best)) best=p.r; });
+  if(['SR','SSR','UR'].includes(best)) lightningEffect(best); else sfx('tap');
+  renderRevealGrid();
+};
+document.getElementById('btnCloseSummon').onclick=()=>{
+  document.getElementById('summonOverlay').classList.remove('show'); renderAll();
+};
+
+// ================= CARD DETAIL MODAL (+1 / +5 LV UP) =================
+let openCardUid=null;
+function openCard(id){
+  const c=cards.find(x=>x.uid===id); if(!c) return;
+  openCardUid=id;
+  const tpl=tplById(c.tplId);
+  const lvCost=Math.round(R_COST[c.rarity]*(1+(c.lv-1)*0.42));
+  const evOk=canEvolve(c);
+  document.getElementById('cardModalBody').innerHTML=`
+    <div class="row" style="margin-bottom:8px;">
+      <div style="font-size:20px;">${tpl.name}</div>
+      <button class="btn btn-soft btn-sm" onclick="closeCard()">닫기</button>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
+      <div class="card r-${c.rarity}" style="width:128px;flex-shrink:0;cursor:default;">
+        <div class="card-art"><img src="${tpl.art}" alt="${tpl.name}"><span class="r-badge rb-${c.rarity}">${c.rarity}</span><span class="card-stars">${'★'.repeat(c.star)}</span></div>
+      </div>
+      <div style="flex:1;min-width:0;font-size:15px;line-height:1.6;">
+        <div>Lv.<b>${c.lv}</b> · ${R_LABEL[c.rarity]}</div>
+        <div>⚔️ <b>${c.atk}</b> &nbsp; ❤️ <b>${c.hp}</b></div>
+        <div>🛡️ <b>${c.def}</b></div>
+        <div class="muted">조각 ${c.shards}/${EV_SHARDS[c.star]||'MAX'}</div>
+      </div>
+    </div>
+    <div style="margin-bottom:10px;">${c.abilities.map(a=>`<span class="ab-chip" style="font-size:12px;padding:3px 8px;">${abName(a)}</span>`).join('')}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <button class="btn btn-primary" onclick="lvUp(1)">+1 렙업 🪙${lvCost}</button>
+      <button class="btn btn-primary" onclick="lvUp(5)">+5 쑥쑥!</button>
+    </div>
+    <button class="btn btn-gold" style="width:100%;margin-top:8px;" ${!evOk?'disabled':''} onclick="quickEvolve('${c.uid}');openCard('${c.uid}')">
+      ${c.star>=5?'최고 ★5!':evOk?'⚡ 지금 바로 진화!':`진화 (조각 ${EV_SHARDS[c.star]} · 💎${EV_ESS[c.star]})`}
+    </button>
+  `;
+  document.getElementById('cardModal').classList.add('show');
+}
+function closeCard(){ document.getElementById('cardModal').classList.remove('show'); }
+
+function lvUp(times){
+  const c=cards.find(x=>x.uid===openCardUid); if(!c) return;
+  let did=0, gotGreat=false, newAb='';
+  for(let i=0;i<times;i++){
+    const cost=Math.round(R_COST[c.rarity]*(1+(c.lv-1)*0.42));
+    if(res.gold<cost) break;
+    res.gold-=cost; c.lv+=1; did++;
+    const g=Math.random()<0.25; if(g) gotGreat=true;
+    const m=g?1.8:1;
+    c.atk+=Math.round(ri(2,5)*m); c.hp+=Math.round(ri(3,7)*m); c.def+=Math.round(ri(1,2)*m);
+    if([3,6,9,12].includes(c.lv) && c.abilities.length<4){
+      const pool=ABILITY_POOL.filter(a=>!c.abilities.includes(a.id));
+      if(pool.length){ const na=pick(pool); c.abilities.push(na.id); newAb=na.name; }
+    }
+    heroState.xp+=20;
+  }
+  if(!did){ toast('골드 부족!'); buzz(35); return; }
+  if(gotGreat){ lightningEffect('SR'); comicPop('대성공!!',50,36); }
+  else { sfx('tap'); buzz(35); }
+  persistAll(); renderAll(); openCard(c.uid);
+  toast(`Lv+${did}!${newAb?` 새 힘 [${newAb}]!`:''}`);
+}
+
+document.getElementById('btnHeroLv').onclick=()=>{
+  const need=heroState.lv*300;
+  if(heroState.xp<need){ toast(`XP 조금 더 모으자! (${heroState.xp}/${need})`); buzz(30); return; }
+  heroState.xp-=need; heroState.lv+=1;
+  heroState.bonus.hp+=ri(10,20); heroState.bonus.atk+=ri(3,6);
+  heroState.bonus.def+=ri(2,4); heroState.bonus.luck+=ri(1,4);
+  lightningEffect('SSR'); comicPop(`${getBelt(heroState.lv).name} 승급!!`,50,32);
+  persistAll(); renderAll();
+};
+
+// ================= BATTLE =================
+let bt=null;
+const BOSS_SKILLS = [
+  {id:'fart',   name:'💨 방구폭탄!',   need:'방어', hint:'[🛡️방어] 카드로 반사!!', winPop:'반사!!', failTxt:'으악~ 코가 마비됐어!'},
+  {id:'sneeze', name:'🤧 재채기 태풍!', need:'방어', hint:'[🛡️방어] 카드로 튕겨내!!', winPop:'튕김!!', failTxt:'에취! 콧물에 날아갔다!'},
+  {id:'tickle', name:'😂 간지럼 광선!', need:'공격', hint:'[⚔️공격] 카드로 차단!!', winPop:'차단!!', failTxt:'아하하하! 배 아파서 못 때림!'},
+  {id:'banana', name:'🍌 바나나 껍질!', need:'마법', hint:'[✨마법] 카드로 싹 구워버려!!', winPop:'바나나 구이!', failTxt:'꽈당!! 미끄러졌어!'},
+  {id:'snore',  name:'😴 쿨쿨 코골기!', need:'ANY',  hint:'지금이 기회!! 아무거나 ×2배!!', winPop:'자다 깼다!!', failTxt:'드르렁~ 잘 잤다!'}
+];
+
+// Pure Rock-Paper-Scissors Engine (v5.0)!
+// ⚔️공격 > ✨마법 > 🛡️방어 > ⚔️공격  |  💚지원 = 무승부 + HP 회복!
+const RPS_LIST = ['공격','마법','방어'];
+const RPS_BEATS = {'공격':'마법', '마법':'방어', '방어':'공격'};
+function rpsResult(playerType, enemyMove){
+  if(playerType === '지원') return 'heal';
+  if(RPS_BEATS[playerType] === enemyMove) return 'win';
+  if(playerType === enemyMove) return 'draw';
+  return 'lose';
+}
+
+function pickStage(idx){
+  if(idx < 0) return;
+  btStage = idx;
+  initBattle(); sfx('tap');
+}
+let btStage = stageIdx;
+
+function rollBossMove(st){
+  // 65% favorite habit + 35% sneaky bluff -> real mind-game instead of blind spam!
+  const fav = (st && st.fav) || '공격';
+  if(Math.random() < 0.65) return fav;
+  return pick(RPS_LIST.filter(x=>x!==fav));
+}
+
+function initBattle(){
+  if(typeof btStage !== 'number' || btStage < 0) btStage = stageIdx;
+  const st=getStageObj(btStage);
+  const hc=heroComputed();
+  bt={st,turn:1,pMax:hc.hp,pHp:hc.hp,shield:0,pAtk:hc.atk,pDef:hc.def,pCrit:hc.crit,
+    eMax:st.hp,eHp:st.hp,eAtk:st.atk,stun:false,enemyMove:rollBossMove(st),hist:[],streak:0,lastClash:'',hand:[],keep:null,over:false,
+    log:[`${st.name} 등장! 진짜 가위바위보 승부!`]};
+  drawHand(); playBgm('battle'); renderBattle();
+}
+function drawHand(){
+  const raw = deck.map(id=>cards.find(c=>c.uid===id)).filter(Boolean);
+  const base = raw.length ? raw : cards;
+  const keepId = bt && bt.keep ? bt.keep.uid : null;
+  let pool = base.filter(c=>c.uid !== keepId);
+  if(pool.length < 3) pool = [...base];
+  // Fisher-Yates shuffle -> 3장 중복 없음!
+  const sh = [...pool];
+  for(let i=sh.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [sh[i],sh[j]]=[sh[j],sh[i]]; }
+  bt.hand = sh.slice(0, Math.min(3, sh.length));
+  while(bt.hand.length < 3 && sh.length > 0) bt.hand.push(pick(sh));
+}
+function addLog(m){ bt.log.unshift(m); bt.log=bt.log.slice(0,12); }
+
+function keepFromHand(i, ev){
+  if(ev) ev.stopPropagation();
+  if(!bt || bt.over) return;
+  const c = bt.hand[i]; if(!c) return;
+  const prev = bt.keep;
+  bt.keep = c;
+  if(prev) bt.hand[i] = prev;
+  else {
+    const raw=deck.map(id=>cards.find(x=>x.uid===id)).filter(Boolean);
+    const inHand = new Set(bt.hand.map(x=>x.uid));
+    inHand.add(c.uid);
+    const avail=(raw.length?raw:cards).filter(x=>!inHand.has(x.uid));
+    bt.hand[i] = pick(avail.length?avail:(raw.length?raw:cards));
+  }
+  sfx('tap'); buzz(25);
+  comicPop('킵 저장!!',50,42);
+  addLog(`🎫 [${tplById(c.tplId).name}] 비상 카드로 킵!`);
+  renderBattle();
+}
+
+function playKeepCard(){
+  if(!bt || bt.over || !bt.keep){ toast('카드 아래 [킵] 눌러 비상 카드를 저장해 둬!'); return; }
+  const c = bt.keep; bt.keep = null;
+  executeCard(c, null, true);
+}
+
+function renderBattle(){
+  if(!bt) initBattle();
+  const maxSt = Math.max(STAGES.length - 1, stageIdx);
+  let spHtml = '';
+  for(let k=0;k<=maxSt;k++){
+    const lbl = k<STAGES.length ? `${STAGES[k].icon}${k+1}장` : `🔥${k+1}장`;
+    spHtml += `<button class="pill ${btStage===k?'active':''}" style="flex:0 0 auto;padding:4px 9px;font-size:11.5px;" onclick="pickStage(${k})">${lbl}</button>`;
+  }
+  document.getElementById('stagePickRow').innerHTML = spHtml;
+  document.querySelectorAll('#diffRow .pill').forEach(b=>b.classList.toggle('active', b.dataset.diff===curDiff));
+  document.getElementById('stageTitle').textContent=bt.st.name;
+  document.getElementById('enemyIc').textContent=bt.st.icon;
+  document.getElementById('enemyName').textContent=bt.st.name.split('·')[1]?.trim()||bt.st.name;
+  document.getElementById('enemyHpTxt').textContent=`${Math.max(0,bt.eHp)}/${bt.eMax}`;
+  document.getElementById('enemyHpBar').style.width=Math.max(0,(bt.eHp/bt.eMax)*100)+'%';
+  // Hidden enemy hand + 65% habit hint + last 3 moves history!
+  const curFav = bt.st.fav || (getStageObj(btStage).fav) || '공격';
+  bt.st.fav = curFav;
+  const fm = TYPE_META[curFav] || {ic:'✊',name:'바위'};
+  const histTxt = bt.hist && bt.hist.length ? bt.hist.slice(-3).map(h=>TYPE_META[h]?.ic||'?').join('→') : '없음';
+  document.getElementById('enemyMatchChips').innerHTML =
+    `<span style="background:#18181b;color:#ffd84d;font-size:11px;font-weight:900;padding:2px 8px;border-radius:99px;">보스 패: ❓</span>`+
+    `<span style="background:#fff7ed;color:#b45309;border:1.5px solid #fdba74;font-size:10px;font-weight:900;padding:2px 7px;border-radius:99px;">버릇: ${fm.ic}${fm.name} 65%</span>`+
+    `<span style="background:#f8fafc;color:#475569;border:1px solid #cbd5e1;font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;">최근: ${histTxt}</span>`+
+    (bt.streak>0?`<span style="background:#fef2f2;color:#dc2626;border:1px solid #fca5a5;font-size:10px;font-weight:900;padding:2px 7px;border-radius:99px;">🔥${bt.streak}연승!</span>`:'');
+  document.getElementById('enemyIntent').textContent=bt.stun
+    ?'💫 띠용! 기절함!'
+    :`다음 공격: 약 ${bt.eAtk}`;
+
+  document.getElementById('bossAlert').classList.add('hidden');
+
+  const ag = document.getElementById('actionGuide');
+  const skipBtn = document.getElementById('btnSkipTurn');
+  skipBtn.style.boxShadow = '';
+  if(bt.over){
+    ag.textContent = '싸움 끝! 위 [🔄 새 싸움] 버튼을 눌러!';
+  } else if(bt.lastClash){
+    ag.innerHTML = bt.lastClash;
+  } else {
+    ag.innerHTML = '✊바위 · ✌️가위 · 🖐️보 중 하나 골라! 내는 순간 동시 공개!';
+  }
+
+  const ks = document.getElementById('keepSlot');
+  const kt = document.getElementById('keepTxt');
+  if(bt.keep){
+    const ktTpl = tplById(bt.keep.tplId);
+    ks.classList.add('has');
+    kt.innerHTML = `비상 카드: <b>${ktTpl.name}</b> ${typeBadgeHtml(ktTpl.type)} · 터치해서 바로 쓰기!`;
+  } else {
+    ks.classList.remove('has');
+    kt.textContent = '비상 카드(우대권): 비어있음 · 카드 아래 [킵] 눌러 저장!';
+  }
+
+  document.getElementById('playerBattleName').textContent=`유성 🛡️${bt.shield}`;
+  document.getElementById('playerHpTxt').textContent=`${Math.max(0,bt.pHp)}/${bt.pMax}`;
+  document.getElementById('playerHpBar').style.width=Math.max(0,(bt.pHp/bt.pMax)*100)+'%';
+  document.getElementById('turnInfo').textContent=bt.over?'끝! 새 싸움 눌러!':`턴 ${bt.turn} · 카드 터치!`;
+  const bh=document.getElementById('battleHeroImg'); if(bh && !bh.dataset.swap) bh.src=tplById(heroState.active).art;
+  // Hide outcome until chosen — show clean RPS hand tag only!
+  document.getElementById('handArea').innerHTML=bt.hand.map((c,i)=>{
+    const t = tplById(c.tplId);
+    const m = TYPE_META[t.type] || {ic:'✦',name:t.type,bg:'#64748b'};
+    const tag = `${m.ic}${m.name}`;
+    return `<div style="position:relative;">${cardHtml(c,{hideDeckTag:true,noEvOverlay:true,domId:`hand-${i}`,matchTag:tag,matchGlow:m.bg,onclick:`playCard(${i})`})}<button class="keep-chip" onclick="keepFromHand(${i},event)">킵</button></div>`;
+  }).join('');
+  document.getElementById('battleLog').innerHTML=bt.log.map(l=>`<div>${l}</div>`).join('');
+}
+
+function swapBattleFace(artFile, ms=650){
+  const bh=document.getElementById('battleHeroImg'); if(!bh) return;
+  bh.dataset.swap='1'; bh.src=artFile;
+  setTimeout(()=>{ delete bh.dataset.swap; bh.src=tplById(heroState.active).art; }, ms);
+}
+
+function playCard(i){
+  if(!bt||bt.over) return;
+  executeCard(bt.hand[i], `hand-${i}`, false);
+}
+
+function executeCard(c, domId, fromKeep){
+  if(!c || bt.over) return;
+  const tpl=tplById(c.tplId), abs=c.abilities;
+  if(domId){
+    const cardEl=document.getElementById(domId);
+    if(cardEl){ cardEl.classList.remove('lunge'); void cardEl.offsetWidth; cardEl.classList.add('lunge'); }
+  }
+  const eb=document.getElementById('enemyBox');
+  if(eb){ eb.classList.remove('enemy-recoil'); void eb.offsetWidth; eb.classList.add('enemy-recoil'); }
+
+  let dmg=Math.round((c.atk+bt.pAtk*0.48)*(0.9+Math.random()*0.22));
+  const resR = bt.stun ? 'win' : rpsResult(tpl.type, bt.enemyMove);
+  const pm = TYPE_META[tpl.type] || {ic:'✦',name:tpl.type};
+  const bm = TYPE_META[bt.enemyMove] || {ic:'✦',name:bt.enemyMove};
+  let elemTag='', outcomeTxt='';
+  if(resR==='win'){
+    bt.streak = (bt.streak||0) + 1;
+    const bonus = 1 + Math.min(bt.streak-1, 4)*0.15;
+    dmg=Math.round(dmg*1.7*bonus);
+    elemTag=` · 🎉${bt.streak}연승!`;
+    outcomeTxt=`🎉 <b>이겼다! (${bt.streak}연승!)</b>`;
+  } else if(resR==='heal'){
+    const hAmt=Math.round(bt.pMax*0.18); bt.pHp=Math.min(bt.pMax,bt.pHp+hAmt);
+    elemTag=` · 💚+${hAmt}`; outcomeTxt=`💚 <b>회복!</b> (+${hAmt} · 무승부)`;
+  } else if(resR==='draw'){
+    elemTag=' · 🤝비김'; outcomeTxt='🤝 <b>비겼다!</b> (피해 30%↓)';
+  } else {
+    bt.streak = 0;
+    dmg=Math.round(dmg*0.7); elemTag=' · 😅패배'; outcomeTxt='😅 <b>졌다!</b> (연승 초기화)';
+  }
+  bt.hist = bt.hist || []; bt.hist.push(bt.enemyMove);
+  bt.lastClash = `${pm.ic}${pm.name} vs ${bm.ic}${bm.name} → ${outcomeTxt}`;
+
+  const crit=Math.random()*100<bt.pCrit+(abs.includes('crit')?20:0);
+  if(crit) dmg=Math.round(dmg*(abs.includes('nova')?1.9:1.55));
+  if(abs.includes('burn')) dmg+=14;
+  const hits=(abs.includes('double')&&Math.random()<0.32)?2:1;
+  const total=dmg*hits;
+  bt.eHp-=total;
+  swapBattleFace(crit||resR==='win'?'art_yuseong_star.jpg':'art_yuseong_landing.jpg', 700);
+
+  if(abs.includes('lifesteal')) bt.pHp=Math.min(bt.pMax,bt.pHp+Math.round(total*0.25));
+  if(abs.includes('heal')) bt.pHp=Math.min(bt.pMax,bt.pHp+20);
+  const usedDefense = tpl.type==='방어' || abs.includes('shield') || abs.includes('guard');
+  if(usedDefense) bt.shield+=18+Math.round(c.def*0.9);
+  if(abs.includes('stun')&&Math.random()<0.28) bt.stun=true;
+
+  if(crit||resR==='win'){ lightningEffect('SR'); comicPop(`${pm.ic} vs ${bm.ic} 승!!`,50,28); }
+  else if(resR==='draw'||resR==='heal'){ sfx('hit'); buzz(35); comicPop(`${pm.ic} vs ${bm.ic} ${resR==='heal'?'회복!':'비김!'}`,50,30); }
+  else { sfx('hit'); buzz(50); comicPop(`${pm.ic} vs ${bm.ic} 졌다!`,50,30); }
+  addLog(`${fromKeep?'🎫':''}${pm.ic}${pm.name} vs 보스 ${bm.ic}${bm.name}: <b>${total}</b> 뎀!${elemTag}${hits===2?' (2연타!)':''}`);
+
+  if(bt.eHp<=0){
+    bt.over=true;
+    const bg=abs.includes('fortune')?Math.round(bt.st.gold*0.3):0;
+    const eqGain = bt.st.eqTix !== undefined ? bt.st.eqTix : 1;
+    res.gold+=bt.st.gold+bg; res.ess+=bt.st.ess; res.ticket+=bt.st.tix; res.eqTicket+=eqGain; heroState.xp+=Math.round(55*(DIFF_META[curDiff]?.rew||1));
+    if(btStage >= stageIdx) stageIdx = btStage + 1;
+    lightningEffect('SSR'); playBgm('victory'); comicPop('🎉 만세!!',50,30);
+    addLog(`🏆 이겼다! 🪙+${bt.st.gold+bg} 💎+${bt.st.ess} 🎫+${bt.st.tix}`);
+    persistAll(); renderHud(); renderHero(); renderGacha(); renderBattle();
+    toast('🏆 유성이 승리!!'); return;
+  }
+  enemyTurn(resR==='win'?'win':resR==='lose'?'lose':'draw');
+}
+
+function enemyTurn(mode){
+  if(bt.stun){
+    bt.stun=false;
+    addLog('💫 적이 띠용~ 쉬었다!'); comicPop('띠용~!',50,32);
+  } else if(Math.random()<0.08){
+    addLog(`🤣 적: ${pick(COMIC_ENEMY_FAIL)}`); comicPop('꽈당!!',50,32);
+  } else {
+    let raw=Math.round(bt.eAtk*(0.9+Math.random()*0.2)-bt.pDef*0.25);
+    if(mode==='guard') raw=Math.round(raw*0.30);     // 방어만 하기: 피해 70% 컷!!
+    else if(mode==='win') raw=Math.round(raw*0.45);  // 가위바위보 승리: 피해 55% 컷!
+    else if(mode==='draw') raw=Math.round(raw*0.70); // 비김/회복: 피해 30% 컷
+    else if(mode==='lose') raw=Math.round(raw*1.15); // 가위바위보 패배: 피해 15% 증가
+    raw=Math.max(2,raw);
+    const blk=Math.min(bt.shield,raw); bt.shield-=blk;
+    bt.pHp-=raw-blk;
+    const lbl = mode==='guard'?'🛡️ 철벽 방어(70%↓)!':mode==='win'?'가위바위보 승리(50%↓)!':'';
+    addLog(`👾 보스(${bt.enemyMove}) 공격! ${lbl} -${raw-blk}${blk?` (방패 ${blk} 막음)`:''}`);
+  }
+  if(bt.pHp<=0){ bt.over=true; addLog('😵 으앙! 힘 키워서 다시 해!'); comicPop('으앙~!',50,36); }
+  else {
+    bt.turn++;
+    bt.enemyMove = rollBossMove(bt.st);
+    drawHand();
+  }
+  renderBattle();
+}
+
+document.getElementById('btnSkipTurn').onclick=()=>{
+  if(!bt||bt.over) return;
+  bt.shield+=25;
+  addLog(`🛡️ ${pick(HAPKIDO_DEF)} 방패 +25 · 피해 70% 컷!`);
+  buzz(30); enemyTurn('guard');
+};
+document.getElementById('btnStartStage').onclick=()=>{ initBattle(); buzz(30); };
+
+// ================= NAV & BUTTONS =================
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const id=btn.dataset.tab;
+    ['hero','gacha','cards','deck','battle'].forEach(k=>document.getElementById('tab-'+k).classList.toggle('hidden',k!==id));
+    if(id==='battle'){ if(!bt) initBattle(); else playBgm(bt.over?'victory':'battle'); }
+    else playBgm('gacha');
+    buzz(18); renderAll();
+  };
+});
+
+document.getElementById('btnPull1').onclick=()=>doPull(1);
+document.getElementById('btnPull10').onclick=()=>doPull(10);
+document.getElementById('btnBuyTicket').onclick=()=>{
+  if(res.gold<150){ toast('골드 부족!'); buzz(30); return; }
+  res.gold-=150;
+  if(gachaMode==='equip'){ res.eqTicket+=1; toast('장비권 +1!'); }
+  else { res.ticket+=1; toast('카드권 +1!'); }
+  persistAll(); renderAll(); buzz(25);
+};
+function todayKey(){
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function syncDailyGiftBtn(){
+  const btn = document.getElementById('btnGift'); if(!btn) return;
+  const done = localStorage.getItem('sc_daily_date') === todayKey();
+  btn.disabled = done;
+  btn.style.opacity = done ? '0.5' : '1';
+  btn.textContent = done ? '✓ 오늘 선물 완료 (내일 다시!)' : '📅 출석 선물 (300G·카드2·장비2·💎25)';
+}
+document.getElementById('btnGift').onclick=()=>{
+  if(localStorage.getItem('sc_daily_date') === todayKey()){ toast('오늘 선물은 이미 받았어! 내일 다시 와!'); return; }
+  localStorage.setItem('sc_daily_date', todayKey());
+  res.gold+=300; res.ticket+=2; res.eqTicket+=2; res.ess+=25; persistAll(); renderAll();
+  lightningEffect('SR'); comicPop('출석 선물!!',50,35); toast('오늘 선물: 300G · 카드권2 · 장비권2 · 💎25!');
+};
+document.getElementById('btnReset').onclick=()=>{
+  ['sc_res','sc_hero','sc_cards','sc_deck','sc_pity','sc_stage','sc_glog','sc_eq_inv','sc_eq_wear'].forEach(k=>localStorage.removeItem(k));
+  res={gold:700,ticket:10,eqTicket:10,ess:60};
+  heroState={active:'ys_scout',lv:1,xp:0,bonus:{hp:0,atk:0,def:0,spd:0,crit:0,luck:0}};
+  cards=[]; deck=[]; eqInv=[]; eqWear={hat:null,top:null,bottom:null,cape:null,weapon1:null,weapon2:null,ring:null,neck:null};
+  pity={sr:0,ssr:0,total:0}; stageIdx=0; gachaLog=[]; bt=null;
+  cards.push(makeCard(tplById('ys_scout')));
+  deck=cards.map(c=>c.uid);
+  ['e_hat_straw','e_top_dobok','e_bot_jeans','e_w1_wood','e_w2_acorn'].forEach(id=>{ const it=makeEquip(eqTpl(id)); eqInv.push(it); eqWear[it.slot]=it.uid; });
+  persistAll(); renderAll(); toast('숲의 탐험가 유성 1장으로 새 출발!');
+};
+
+function renderAll(){ renderHud(); renderHero(); renderGacha(); renderCards(); renderDeck(); syncDailyGiftBtn(); if(bt) renderBattle(); }
+renderAll();
+</script>
+</body>
+</html>
